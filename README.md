@@ -4,7 +4,7 @@
   <h1>BestClient Proxy Version</h1>
   <p>Неофициальная сборка BestClient v3.1.1 для Windows x64 с вкладкой Proxy.</p>
 
-  <a href="https://github.com/Ti1444/BestClient-ProxyVersion/releases/download/v3.1.1-proxy/BestClient-3.1.1-Proxy-win64.zip"><strong>Скачать Proxy Version</strong></a>
+  <a href="https://github.com/Ti1444/BestClient-ProxyVersion/archive/refs/heads/main.zip"><strong>Скачать Proxy Version</strong></a>
   ·
   <a href="https://github.com/BestProjectTeam/BestClient/releases"><strong>Скачать оригинальный BestClient</strong></a>
 </div>
@@ -21,7 +21,7 @@ BestClient разработан командой **BestProject Team** и **Rofli
 
 ## Как запустить
 
-1. Распакуй ZIP и запусти `DDNet.exe`.
+1. На странице репозитория нажми **Code → Download ZIP**. Распакуй архив, открой папку [BestClient-3.1.1-Proxy-win64](BestClient-3.1.1-Proxy-win64) и запусти `DDNet.exe`. DLL и папка `data` должны лежать рядом с ним.
 2. Открой **Настройки → Proxy**, создай профиль и введи адрес и порт прокси.
 3. Нажми **Проверить прокси**, затем **Использовать профиль** и подключись к серверу. Для передачи игрового UDP нужен SOCKS5 с `UDP ASSOCIATE` или HTTP-прокси с `CONNECT-UDP`.
 
