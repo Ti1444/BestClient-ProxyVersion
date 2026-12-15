@@ -1,0 +1,99 @@
+name: Build 3.1.1 + Proxy
+on:
+  push:
+    branches: [build/proxy-3.1.1-platforms]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Linux x86_64
+            runner: ubuntu-24.04
+            kind: linux
+          - platform: macOS universal
+            runner: macos-15
+            kind: macos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: BestProjectTeam/BestClient
+          ref: cf192e3fb8590dbe2e4f66a191aa6616beff6975
+          path: upstream
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Apply proxy changes
+        run: git -C upstream apply ../.github/patches/bestclient-v3.1.1-proxy.patch
+
+      - name: Install Linux build tools
+        if: matrix.kind == 'linux'
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y pkg-config ninja-build libcurl4-openssl-dev libdbus-1-dev libfreetype6-dev libnotify-dev libogg-dev libopus-dev libopusfile-dev libsdl2-dev libsqlite3-dev libpng-dev libvulkan-dev libglew-dev glslang-tools spirv-tools xz-utils
+
+      - name: Install macOS build tools
+        if: matrix.kind == 'macos'
+        run: |
+          brew install pkg-config ninja molten-vk vulkan-headers glslang spirv-tools glew libpng opusfile wavpack x264
+          python3 -m venv "$RUNNER_TEMP/dmg-tools"
+          "$RUNNER_TEMP/dmg-tools/bin/python" -m pip install dmgbuild pyobjc-framework-Quartz
+          echo "$RUNNER_TEMP/dmg-tools/bin" >> "$GITHUB_PATH"
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+
+      - name: Configure and package
+        shell: bash
+        env:
+          KIND: ${{ matrix.kind }}
+        run: |
+          set -euo pipefail
+          args=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DSERVER=OFF -DTOOLS=OFF -DDOWNLOAD_GTEST=OFF -DAUTOUPDATE=OFF -DPREFER_BUNDLED_LIBS=ON)
+          if [[ "$KIND" == linux ]]; then
+            args+=(-DDISCORD_DYNAMIC=ON -DVULKAN=ON)
+            target=package_tar_xz
+            suffix=linux_x86_64.tar.xz
+            asset=BestClient-3.1.1-Proxy-linux-x86_64.tar.xz
+          else
+            args+=(-DPRECOMPILE_HEADERS=OFF '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DCMAKE_SYSTEM_IGNORE_PATH=/usr/lib -DCMAKE_FIND_FRAMEWORK=LAST "-DPNG_LIBRARY=$GITHUB_WORKSPACE/upstream/ddnet-libs/png/mac/libfat/libpng16.16.dylib" "-DPNG_INCLUDEDIR=$GITHUB_WORKSPACE/upstream/ddnet-libs/png/include")
+            target=package_dmg
+            suffix=macos.dmg
+            asset=BestClient-3.1.1-Proxy-macos.dmg
+          fi
+          cmake -S upstream -B release-build "${args[@]}"
+          cmake --build release-build --target "$target" --parallel 3
+          mkdir artifacts
+          packages=(release-build/*-"$suffix")
+          test "${#packages[@]}" -eq 1
+          cp "${packages[0]}" "artifacts/$asset"
+          if [[ "$KIND" == linux ]]; then
+            tar -xJf "artifacts/$asset" -C "$RUNNER_TEMP"
+            binary="$(find "$RUNNER_TEMP" -path '*/bestclient-*/DDNet' -type f -print -quit)"
+            test -n "$binary"
+            file "$binary"
+            strings "$binary" > "$RUNNER_TEMP/client-strings.txt"
+            grep -F 'Check all proxies' "$RUNNER_TEMP/client-strings.txt"
+          else
+            mkdir "$RUNNER_TEMP/bestclient-image"
+            hdiutil attach "artifacts/$asset" -readonly -nobrowse -mountpoint "$RUNNER_TEMP/bestclient-image"
+            trap 'hdiutil detach "$RUNNER_TEMP/bestclient-image"' EXIT
+            binary="$(find "$RUNNER_TEMP/bestclient-image" -path '*/Contents/MacOS/DDNet' -type f -print -quit)"
+            test -n "$binary"
+            lipo -verify_arch arm64 x86_64 "$binary"
+            strings "$binary" > "$RUNNER_TEMP/client-strings.txt"
+            grep -F 'Check all proxies' "$RUNNER_TEMP/client-strings.txt"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bestclient-proxy-${{ matrix.kind }}
+          path: artifacts/*
+          if-no-files-found: error
+          compression-level: 0
