@@ -18,9 +18,6 @@ jobs:
           - platform: Linux x86_64
             runner: ubuntu-24.04
             kind: linux
-          - platform: macOS universal
-            runner: macos-15
-            kind: macos
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -57,7 +54,8 @@ jobs:
           set -euo pipefail
           args=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DSERVER=OFF -DTOOLS=OFF -DDOWNLOAD_GTEST=OFF -DAUTOUPDATE=OFF -DPREFER_BUNDLED_LIBS=ON)
           if [[ "$KIND" == linux ]]; then
-            args+=(-DDISCORD_DYNAMIC=ON -DVULKAN=ON)
+            multiarch="$(dpkg-architecture -qDEB_HOST_MULTIARCH)"
+            args+=(-DDISCORD_DYNAMIC=ON -DVULKAN=ON "-DCURL_LIBRARY=/usr/lib/$multiarch/libcurl.so" "-DCURL_INCLUDEDIR=/usr/include/$multiarch")
             target=package_tar_xz
             suffix=linux_x86_64.tar.xz
             asset=BestClient-3.1.1-Proxy-linux-x86_64.tar.xz
