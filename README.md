@@ -1,1 +1,43 @@
-# BestClient-ProxyVersion
+<div align="center">
+  <img src="assets/bestclient-logo.png" alt="Логотип BestClient" width="640">
+
+  <h1>BestClient Proxy Version</h1>
+  <p>Неофициальная сборка BestClient v3.1.1 для Windows x64 с вкладкой Proxy.</p>
+
+  <a href="https://github.com/Ti1444/BestClient-ProxyVersion/releases/download/v3.1.1-proxy/BestClient-3.1.1-Proxy-win64.zip"><strong>Скачать Proxy Version</strong></a>
+  ·
+  <a href="https://github.com/BestProjectTeam/BestClient/releases"><strong>Скачать оригинальный BestClient</strong></a>
+</div>
+
+## О проекте
+
+BestClient разработан командой **BestProject Team** и **RoflikBEST** на базе DDNet. Авторство клиента, логотипа и оригинального оформления принадлежит их создателям. Я перенёс в BestClient готовую вкладку **Proxy** и собрал версию для Windows. Автообновление отключено, чтобы официальный релиз не заменил сборку с этой вкладкой. [Оригинальный репозиторий](https://github.com/BestProjectTeam/BestClient) · [Релиз, на котором основана сборка](https://github.com/BestProjectTeam/BestClient/releases/tag/v3.1.1)
+
+## Вкладка Proxy
+
+- Профили прокси с выбором SOCKS5, HTTP или HTTPS.
+- Ввод логина и пароля. Иконка глаза показывает и скрывает пароль.
+- Проверка выбранного профиля или всех профилей. Для выбранного профиля виден результат авторизации и проверки UDP. Задержка измеряется до тестового STUN-сервера.
+
+## Как запустить
+
+1. Распакуй ZIP и запусти `DDNet.exe`.
+2. Открой **Настройки → Proxy**, создай профиль и введи адрес и порт прокси.
+3. Нажми **Проверить прокси**, затем **Использовать профиль** и подключись к серверу. Для передачи игрового UDP нужен SOCKS5 с `UDP ASSOCIATE` или HTTP-прокси с `CONNECT-UDP`.
+
+## Скриншоты BestClient
+
+Главное меню и настройки оригинального клиента. Скриншоты команды BestProject Team. [Оригинальная галерея](https://github.com/BestProjectTeam/BestClient/tree/v3.1.1/docs/screenshots)
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/BestProjectTeam/BestClient/v3.1.1/docs/screenshots/mainmenu.jpg" alt="Главное меню оригинального BestClient" width="640">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/BestProjectTeam/BestClient/v3.1.1/docs/screenshots/visuals_1.jpg" alt="Настройки оригинального BestClient" width="640">
+</p>
+
+## Ссылки и лицензии
+
+- [Сайт BestClient](https://bestclient.fun) · [Telegram](https://t.me/bestddnet) · [Discord](https://discord.gg/bestclient)
+- В архив входят лицензии BestClient и DDNet. [Лицензия BestClient](https://github.com/BestProjectTeam/BestClient/blob/v3.1.1/LICENSE) · [Лицензии DDNet и компонентов](https://github.com/BestProjectTeam/BestClient/blob/v3.1.1/license.txt)
