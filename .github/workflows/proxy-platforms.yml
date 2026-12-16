@@ -80,7 +80,7 @@ jobs:
             test -n "$binary"
             file "$binary"
             strings "$binary" > "$RUNNER_TEMP/client-strings.txt"
-            grep -F 'Check all proxies' "$RUNNER_TEMP/client-strings.txt"
+            grep -F 'cl_proxy_server_filter' "$RUNNER_TEMP/client-strings.txt"
           else
             mkdir "$RUNNER_TEMP/bestclient-image"
             hdiutil attach "artifacts/$asset" -readonly -nobrowse -mountpoint "$RUNNER_TEMP/bestclient-image"
@@ -89,7 +89,7 @@ jobs:
             test -n "$binary"
             lipo -verify_arch arm64 x86_64 "$binary"
             strings "$binary" > "$RUNNER_TEMP/client-strings.txt"
-            grep -F 'Check all proxies' "$RUNNER_TEMP/client-strings.txt"
+            grep -F 'cl_proxy_server_filter' "$RUNNER_TEMP/client-strings.txt"
           fi
 
       - uses: actions/upload-artifact@v4

@@ -12,10 +12,10 @@ index 15d517a..95c498c 100644
    network_stun.cpp
    packer.cpp
 diff --git a/data/languages/russian.txt b/data/languages/russian.txt
-index 25ff4c6..b44f401 100644
+index 25ff4c6..3624042 100644
 --- a/data/languages/russian.txt
 +++ b/data/languages/russian.txt
-@@ -2708,3 +2708,156 @@ Join
+@@ -2708,3 +2708,186 @@ Join
  
  Press '%s' to show cursor.
  == Нажмите '%s', чтобы показать курсор.
@@ -172,6 +172,36 @@ index 25ff4c6..b44f401 100644
 +
 +Hide password
 +== Скрыть пароль
++
++Proxy server filters
++== Фильтры серверов для прокси
++
++Use proxy for all servers
++== Прокси для всех серверов
++
++Use proxy only for listed servers
++== Прокси только для серверов из списка
++
++Use proxy except for listed servers
++== Прокси для всех, кроме серверов из списка
++
++Server IP addresses and ports
++== IP-адреса и порты серверов
++
++Add selected server
++== Добавить выбранный сервер
++
++Select a server in the browser first.
++== Сначала выберите сервер в браузере.
++
++Enter valid server IP addresses with ports in the Proxy filter.
++== Укажите корректные IP-адреса серверов с портами в фильтре Proxy.
++
++The proxy server list is full.
++== Список серверов для прокси заполнен.
++
++Separate addresses with commas. The filter applies on the next connection.
++== Разделяйте адреса запятыми. Фильтр применяется при следующем подключении.
 diff --git a/src/base/net.cpp b/src/base/net.cpp
 index e306ce1..49f7a07 100644
 --- a/src/base/net.cpp
@@ -242,7 +272,7 @@ index 5cd6723..1473897 100644
  /**
   * @ingroup Network-Unix-Sockets
 diff --git a/src/engine/client/client.cpp b/src/engine/client/client.cpp
-index 6344971..a923f54 100644
+index 6344971..842f8e2 100644
 --- a/src/engine/client/client.cpp
 +++ b/src/engine/client/client.cpp
 @@ -43,6 +43,7 @@
@@ -253,14 +283,75 @@ index 6344971..a923f54 100644
  #include <engine/shared/demo.h>
  #include <engine/shared/fifo.h>
  #include <engine/shared/filecollection.h>
-@@ -780,7 +781,13 @@ void CClient::Connect(const char *pAddress, const char *pPassword)
+@@ -698,7 +699,6 @@ void CClient::Connect(const char *pAddress, const char *pPassword)
+ 	mem_zero(aConnectAddrs, sizeof(aConnectAddrs));
+ 	const char *pNextAddr = pAddress;
+ 	char aBuffer[128];
+-	bool OnlySixup = true;
+ 	while((pNextAddr = str_next_token(pNextAddr, ",", aBuffer, sizeof(aBuffer))))
+ 	{
+ 		NETADDR NextAddr;
+@@ -724,18 +724,11 @@ void CClient::Connect(const char *pAddress, const char *pPassword)
+ 		}
+ 		if(Sixup)
+ 			NextAddr.type |= NETTYPE_TW7;
+-		else
+-			OnlySixup = false;
+ 
+ 		char aNextAddr[NETADDR_MAXSTRSIZE];
+ 		net_addr_str(&NextAddr, aNextAddr, sizeof(aNextAddr), true);
+ 		log_debug("client", "resolved connect address '%s' to %s", aBuffer, aNextAddr);
+ 
+-		if(NextAddr == LastAddr)
+-		{
+-			m_SendPassword = true;
+-		}
+-
+ 		aConnectAddrs[NumConnectAddrs] = NextAddr;
+ 		NumConnectAddrs += 1;
+ 	}
+@@ -751,6 +744,33 @@ void CClient::Connect(const char *pAddress, const char *pPassword)
+ 		return;
+ 	}
+ 
++	const int ProxyProfileIndex = g_Config.m_ClProxyProfile;
++	bool UseProxy = ProxyProfileIndex != 0;
++	if(UseProxy && g_Config.m_ClProxyServerFilter != 0)
++	{
++		std::vector<NETADDR> vFilteredServers;
++		if(!ParseProxyServerList(g_Config.m_ClProxyServers, vFilteredServers))
++		{
++			SWarning Warning(Localize("Proxy server filters"), Localize("Enter valid server IP addresses with ports in the Proxy filter."));
++			Warning.m_AutoHide = false;
++			AddWarning(Warning);
++			return;
++		}
++		const auto ShouldProxy = [&](NETADDR Addr) {
++			Addr.type &= ~NETTYPE_TW7;
++			const bool Listed = std::find(vFilteredServers.begin(), vFilteredServers.end(), Addr) != vFilteredServers.end();
++			return g_Config.m_ClProxyServerFilter == 1 ? Listed : !Listed;
++		};
++		// Choose one route for the connection and keep fallback addresses on that route.
++		UseProxy = ShouldProxy(aConnectAddrs[0]);
++		NumConnectAddrs = static_cast<int>(std::remove_if(aConnectAddrs, aConnectAddrs + NumConnectAddrs,
++			[&](const NETADDR &Addr) { return ShouldProxy(Addr) != UseProxy; }) - aConnectAddrs);
++	}
++	const bool OnlySixup = std::all_of(aConnectAddrs, aConnectAddrs + NumConnectAddrs,
++		[](const NETADDR &Addr) { return (Addr.type & NETTYPE_TW7) != 0; });
++	if(std::find(aConnectAddrs, aConnectAddrs + NumConnectAddrs, LastAddr) != aConnectAddrs + NumConnectAddrs)
++		m_SendPassword = true;
++
+ 	m_ConnectionId = RandomUuid();
+ 	ServerInfoRequest();
+ 
+@@ -780,7 +800,13 @@ void CClient::Connect(const char *pAddress, const char *pPassword)
  	m_CanReceiveServerCapabilities = true;
  
  	m_Sixup = OnlySixup;
 -	if(m_Sixup)
-+	if(g_Config.m_ClProxyProfile != 0)
++	if(UseProxy)
 +	{
-+		const auto Profile = ProxyProfile(g_Config.m_ClProxyProfile);
++		const auto Profile = ProxyProfile(ProxyProfileIndex);
 +		const SProxyConfig Config{Profile.m_pUrl, Profile.m_pUser, Profile.m_pPassword, *Profile.m_pDefaultProtocol};
 +		m_aNetClient[CONN_MAIN].ConnectProxy(Engine(), Config, aConnectAddrs, NumConnectAddrs, m_Sixup);
 +	}
@@ -268,7 +359,7 @@ index 6344971..a923f54 100644
  	{
  		m_aNetClient[CONN_MAIN].Connect7(aConnectAddrs, NumConnectAddrs);
  	}
-@@ -919,7 +926,9 @@ void CClient::DummyConnect()
+@@ -919,7 +945,9 @@ void CClient::DummyConnect()
  
  	m_DummyConnecting = true;
  	// connect to the server
@@ -279,7 +370,7 @@ index 6344971..a923f54 100644
  		m_aNetClient[CONN_DUMMY].Connect7(m_aNetClient[CONN_MAIN].ServerAddress(), 1);
  	else
  		m_aNetClient[CONN_DUMMY].Connect(m_aNetClient[CONN_MAIN].ServerAddress(), 1);
-@@ -3102,7 +3111,7 @@ void CClient::Update()
+@@ -3102,7 +3130,7 @@ void CClient::Update()
  			}
  
  			// fetch server info if we don't have it
@@ -288,7 +379,7 @@ index 6344971..a923f54 100644
  				time_get() > m_CurrentServerInfoRequestTime)
  			{
  				m_ServerBrowser.RequestCurrentServer(ServerAddress());
-@@ -3110,7 +3119,7 @@ void CClient::Update()
+@@ -3110,7 +3138,7 @@ void CClient::Update()
  			}
  
  			// periodically ping server
@@ -298,14 +389,16 @@ index 6344971..a923f54 100644
  			{
  				int64_t NowPing = time_get();
 diff --git a/src/engine/shared/config_variables.h b/src/engine/shared/config_variables.h
-index d18f4a7..0919e2f 100644
+index d18f4a7..7a5ea56 100644
 --- a/src/engine/shared/config_variables.h
 +++ b/src/engine/shared/config_variables.h
-@@ -228,7 +228,29 @@ MACRO_CONFIG_STR(ClDummy7SkinEyes, dummy7_skin_eyes, protocol7::MAX_SKIN_ARRAY_S
+@@ -228,7 +228,31 @@ MACRO_CONFIG_STR(ClDummy7SkinEyes, dummy7_skin_eyes, protocol7::MAX_SKIN_ARRAY_S
  // MACRO_CONFIG_STR(ClCensorUrl, cl_censor_url, 100, "https://info.ddnet.org/censor.json", CFGFLAG_CLIENT | CFGFLAG_SAVE, "URL used to download words to censor (must start with https://)")
  
  MACRO_CONFIG_INT(UiPage, ui_page, 6, 6, 13, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Interface page")
 -MACRO_CONFIG_INT(UiSettingsPage, ui_settings_page, 0, 0, 13, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Interface settings page")
++MACRO_CONFIG_INT(ClProxyServerFilter, cl_proxy_server_filter, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Proxy server filter (0 all, 1 only listed, 2 except listed)")
++MACRO_CONFIG_STR(ClProxyServers, cl_proxy_servers, 2048, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Comma-separated game server IP addresses and ports")
 +MACRO_CONFIG_INT(ClProxyProfile, cl_proxy_profile, 0, 0, 5, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Active proxy profile (0 is direct)")
 +MACRO_CONFIG_STR(ClProxyName1, cl_proxy_name_1, 64, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 1 name")
 +MACRO_CONFIG_INT(ClProxyProtocol1, cl_proxy_protocol_1, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Protocol for proxy profile 1 without a URL scheme")
@@ -528,15 +621,40 @@ index ad06897..152be75 100644
  void CNetClient::FeedStunServer(NETADDR StunServer)
 diff --git a/src/engine/shared/network_proxy.cpp b/src/engine/shared/network_proxy.cpp
 new file mode 100644
-index 0000000..d282eaf
+index 0000000..087126b
 --- /dev/null
 +++ b/src/engine/shared/network_proxy.cpp
-@@ -0,0 +1,744 @@
+@@ -0,0 +1,769 @@
 +#include "network_proxy.h"
 +
 +#include "config.h"
 +
 +#include <base/str.h>
++
++#include <algorithm>
++
++bool ParseProxyServerList(const char *pList, std::vector<NETADDR> &vServers)
++{
++	vServers.clear();
++	char aToken[sizeof(g_Config.m_ClProxyServers)];
++	while((pList = str_next_token(pList, ", \t\r\n", aToken, sizeof(aToken))))
++	{
++		NETADDR Addr;
++		char aHost[NETADDR_MAXSTRSIZE];
++		const int Url = net_addr_from_url(&Addr, aToken, aHost, sizeof(aHost));
++		if(Url < 0 || (Url > 0 && net_addr_from_str(&Addr, aToken) != 0) || Addr.port == 0)
++			return false;
++		// The IPv6 parser accepts trailing bytes after the port. Rules require an exact endpoint.
++		const std::string_view Host = Url == 0 ? aHost : aToken;
++		const auto Port = Host.substr(Host.rfind(':') + 1);
++		if(Port.empty() || Port.find_first_not_of("0123456789") != std::string_view::npos)
++			return false;
++		Addr.type &= ~NETTYPE_TW7;
++		if(std::find(vServers.begin(), vServers.end(), Addr) == vServers.end())
++			vServers.push_back(Addr);
++	}
++	return true;
++}
 +
 +SProxyProfile ProxyProfile(int Index)
 +{
@@ -1278,10 +1396,10 @@ index 0000000..d282eaf
 +#endif
 diff --git a/src/engine/shared/network_proxy.h b/src/engine/shared/network_proxy.h
 new file mode 100644
-index 0000000..ea935bc
+index 0000000..25f6985
 --- /dev/null
 +++ b/src/engine/shared/network_proxy.h
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,98 @@
 +#ifndef ENGINE_SHARED_NETWORK_PROXY_H
 +#define ENGINE_SHARED_NETWORK_PROXY_H
 +
@@ -1311,6 +1429,9 @@ index 0000000..ea935bc
 +	char *m_pPassword;
 +	int *m_pDefaultProtocol;
 +};
++
++// Server rules are exact IP/port matches, independent of the Teeworlds protocol version.
++bool ParseProxyServerList(const char *pList, std::vector<NETADDR> &vServers);
 +
 +SProxyProfile ProxyProfile(int Index);
 +inline constexpr int PROXY_PROFILE_COUNT = 5;
@@ -1494,7 +1615,7 @@ index d4a2d37..0ab7ef5 100644
  	};
  
 diff --git a/src/game/client/components/menus_settings.cpp b/src/game/client/components/menus_settings.cpp
-index b1985ed..24db443 100644
+index b1985ed..5ea4dca 100644
 --- a/src/game/client/components/menus_settings.cpp
 +++ b/src/game/client/components/menus_settings.cpp
 @@ -6,8 +6,11 @@
@@ -1537,7 +1658,7 @@ index b1985ed..24db443 100644
  			TabBar.HSplitTop(26.0f, &Button, &TabBar);
  			// bestclient
  			const bool ExploreLock = m_AssetsEditorState.m_Open && m_AssetsEditorState.m_ExploreSide >= 0;
-@@ -465,3 +471,311 @@ bool CMenus::RenderHslaScrollbars(CUIRect *pRect, unsigned int *pColor, bool Alp
+@@ -465,3 +471,392 @@ bool CMenus::RenderHslaScrollbars(CUIRect *pRect, unsigned int *pColor, bool Alp
  	}
  	return PrevPackedColor != *pColor;
  }
@@ -1553,6 +1674,12 @@ index b1985ed..24db443 100644
 +	static CScrollRegion s_aProtocolScrollRegions[Slots];
 +	static const char *s_pAddressError = nullptr;
 +	static CLineInput s_aFields[Slots][4];
++	static bool s_ShowFilters = false;
++	static CButtonContainer s_Filters, s_AddServer;
++	static CUi::SDropDownState s_FilterMode;
++	static CScrollRegion s_FilterModeScrollRegion;
++	static CLineInput s_ServerList;
++	static const char *s_pFilterError = nullptr;
 +
 +	m_ProxySettingsRendered = true;
 +	const int PreviouslyEdited = s_Edited;
@@ -1596,6 +1723,15 @@ index b1985ed..24db443 100644
 +	{
 +		g_Config.m_ClProxyProfile = 0;
 +		s_pAddressError = nullptr;
++	}
++
++	Profiles.HSplitBottom(6.0f, &Profiles, nullptr);
++	Profiles.HSplitBottom(25.0f, &Profiles, &Button);
++	if(DoButton_Menu(&s_Filters, Localize("Proxy server filters"), s_ShowFilters, &Button))
++	{
++		s_ShowFilters = !s_ShowFilters;
++		m_ProxyPasswordVisible = false;
++		s_pFilterError = nullptr;
 +	}
 +
 +	bool aVisible[Slots] = {};
@@ -1692,6 +1828,72 @@ index b1985ed..24db443 100644
 +				if(ProxyProfile(i).m_pUrl[0])
 +					StartCheck(i);
 +		}
++	}
++
++	if(s_ShowFilters)
++	{
++		Settings.HSplitTop(24.0f, &Row, &Settings);
++		Ui()->DoLabel(&Row, Localize("Proxy server filters"), 17.0f, TEXTALIGN_ML);
++		Settings.HSplitTop(12.0f, nullptr, &Settings);
++		Settings.HSplitTop(25.0f, &Row, &Settings);
++		const char *apModes[] = {Localize("Use proxy for all servers"), Localize("Use proxy only for listed servers"), Localize("Use proxy except for listed servers")};
++		s_FilterMode.m_SelectionPopupContext.m_pScrollRegion = &s_FilterModeScrollRegion;
++		g_Config.m_ClProxyServerFilter = Ui()->DoDropDown(&Row, g_Config.m_ClProxyServerFilter, apModes, std::size(apModes), s_FilterMode);
++
++		Settings.HSplitTop(12.0f, nullptr, &Settings);
++		Settings.HSplitTop(20.0f, &Row, &Settings);
++		Ui()->DoLabel(&Row, Localize("Server IP addresses and ports"), 14.0f, TEXTALIGN_ML);
++		Settings.HSplitTop(25.0f, &Row, &Settings);
++		if(!s_ServerList.GetString())
++		{
++			s_ServerList.SetBuffer(g_Config.m_ClProxyServers, sizeof(g_Config.m_ClProxyServers));
++			s_ServerList.SetEmptyText("192.0.2.10:8303, [2001:db8::1]:8303");
++		}
++		if(Ui()->DoEditBox(&s_ServerList, &Row, 14.0f))
++			s_pFilterError = nullptr;
++
++		std::vector<NETADDR> vServers;
++		const bool Valid = ParseProxyServerList(g_Config.m_ClProxyServers, vServers);
++		Settings.HSplitTop(8.0f, nullptr, &Settings);
++		Settings.HSplitTop(25.0f, &Row, &Settings);
++		if(DoButton_Menu(&s_AddServer, Localize("Add selected server"), 0, &Row))
++		{
++			std::vector<NETADDR> vSelected;
++			if(!Valid)
++				s_pFilterError = "Enter valid server IP addresses with ports in the Proxy filter.";
++			else if(!ParseProxyServerList(g_Config.m_UiServerAddress, vSelected) || vSelected.empty())
++				s_pFilterError = "Select a server in the browser first.";
++			else
++			{
++				std::string List = g_Config.m_ClProxyServers;
++				for(const auto &Addr : vSelected)
++				{
++					if(std::find(vServers.begin(), vServers.end(), Addr) != vServers.end())
++						continue;
++					char aAddress[NETADDR_MAXSTRSIZE];
++					net_addr_str(&Addr, aAddress, sizeof(aAddress), true);
++					if(!List.empty())
++						List += ", ";
++					List += aAddress;
++				}
++				if(List.size() >= sizeof(g_Config.m_ClProxyServers))
++					s_pFilterError = "The proxy server list is full.";
++				else
++				{
++					s_ServerList.Set(List.c_str());
++					s_pFilterError = nullptr;
++				}
++			}
++		}
++
++		Settings.HSplitTop(12.0f, nullptr, &Settings);
++		SLabelProperties Props;
++		Props.m_MaxWidth = Settings.w;
++		const char *pHint = s_pFilterError ? Localize(s_pFilterError) :
++			(!Valid ? Localize("Enter valid server IP addresses with ports in the Proxy filter.") :
++				Localize("Separate addresses with commas. The filter applies on the next connection."));
++		Ui()->DoLabel(&Settings, pHint, 12.0f, TEXTALIGN_TL, Props);
++		return;
 +	}
 +
 +	if(s_Edited == 0)
