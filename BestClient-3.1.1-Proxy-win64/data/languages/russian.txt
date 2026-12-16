@@ -2861,3 +2861,33 @@ Show password
 
 Hide password
 == Скрыть пароль
+
+Proxy server filters
+== Фильтры серверов для прокси
+
+Use proxy for all servers
+== Прокси для всех серверов
+
+Use proxy only for listed servers
+== Прокси только для серверов из списка
+
+Use proxy except for listed servers
+== Прокси для всех, кроме серверов из списка
+
+Server IP addresses and ports
+== IP-адреса и порты серверов
+
+Add selected server
+== Добавить выбранный сервер
+
+Select a server in the browser first.
+== Сначала выберите сервер в браузере.
+
+Enter valid server IP addresses with ports in the Proxy filter.
+== Укажите корректные IP-адреса серверов с портами в фильтре Proxy.
+
+The proxy server list is full.
+== Список серверов для прокси заполнен.
+
+Separate addresses with commas. The filter applies on the next connection.
+== Разделяйте адреса запятыми. Фильтр применяется при следующем подключении.
