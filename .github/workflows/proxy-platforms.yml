@@ -15,11 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: Linux x86_64
-            runner: ubuntu-24.04
-            kind: linux
           - platform: macOS universal
-            runner: macos-15
+            runner: macos-15-intel
             kind: macos
     steps:
       - uses: actions/checkout@v4
@@ -73,7 +70,7 @@ jobs:
             python3 -c 'from pathlib import Path; p=Path("upstream/other/dmgsettings.py"); s=p.read_text(); assert "UDBZ" in s; p.write_text(s.replace("UDBZ", "UDZO"))'
           fi
           cmake -S upstream -B release-build "${args[@]}"
-          cmake --build release-build --target "$target" --parallel 3
+          cmake --build release-build --target "$target" --parallel 4
           mkdir artifacts
           packages=(release-build/*-"$suffix")
           test "${#packages[@]}" -eq 1
