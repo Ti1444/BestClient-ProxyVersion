@@ -4,7 +4,9 @@
   <h1>BestClient Proxy Version</h1>
   <p>Неофициальная сборка BestClient v3.1.1 для Windows x64 с вкладкой Proxy.</p>
 
-  <a href="https://github.com/Ti1444/BestClient-ProxyVersion/archive/refs/heads/main.zip"><strong>Скачать Proxy Version</strong></a>
+  <a href="https://github.com/Ti1444/BestClient-ProxyVersion/archive/refs/heads/main.zip"><strong>Скачать Windows из main</strong></a>
+  ·
+  <a href="https://github.com/Ti1444/BestClient-ProxyVersion/releases/latest"><strong>Релизы Proxy Version</strong></a>
   ·
   <a href="https://github.com/BestProjectTeam/BestClient/releases"><strong>Скачать оригинальный BestClient</strong></a>
 </div>
