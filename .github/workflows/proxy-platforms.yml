@@ -15,9 +15,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: Linux x86_64
-            runner: ubuntu-24.04
-            kind: linux
           - platform: macOS universal
             runner: macos-15
             kind: macos
@@ -67,6 +64,10 @@ jobs:
             target=package_dmg
             suffix=macos.dmg
             asset=BestClient-3.1.1-Proxy-macos.dmg
+          fi
+          if [[ "$KIND" == macos ]]; then
+            # Current dmgbuild versions no longer accept the legacy bzip2 image format.
+            python3 -c 'from pathlib import Path; p=Path("upstream/other/dmgsettings.py"); s=p.read_text(); assert "UDBZ" in s; p.write_text(s.replace("UDBZ", "UDZO"))'
           fi
           cmake -S upstream -B release-build "${args[@]}"
           cmake --build release-build --target "$target" --parallel 3
