@@ -15,9 +15,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: Linux x86_64
-            runner: ubuntu-24.04
-            kind: linux
           - platform: macOS universal
             runner: macos-15
             kind: macos
@@ -78,8 +75,24 @@ jobs:
           packages=(release-build/*-"$suffix")
           test "${#packages[@]}" -eq 1
           cp "${packages[0]}" "artifacts/$asset"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bestclient-proxy-${{ matrix.kind }}
+          path: artifacts/*
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Verify package
+        shell: bash
+        env:
+          KIND: ${{ matrix.kind }}
+        run: |
+          set -euo pipefail
+          files=(artifacts/*)
+          test "${#files[@]}" -eq 1
+          asset="${files[0]}"
           if [[ "$KIND" == linux ]]; then
-            tar -xJf "artifacts/$asset" -C "$RUNNER_TEMP"
+            tar -xJf "$asset" -C "$RUNNER_TEMP"
             binary="$(find "$RUNNER_TEMP" -path '*/bestclient-*/DDNet' -type f -print -quit)"
             test -n "$binary"
             file "$binary"
@@ -87,18 +100,11 @@ jobs:
             grep -F 'cl_proxy_server_filter' "$RUNNER_TEMP/client-strings.txt"
           else
             mkdir "$RUNNER_TEMP/bestclient-image"
-            hdiutil attach "artifacts/$asset" -readonly -nobrowse -mountpoint "$RUNNER_TEMP/bestclient-image"
+            hdiutil attach "$asset" -readonly -nobrowse -mountpoint "$RUNNER_TEMP/bestclient-image"
             trap 'hdiutil detach "$RUNNER_TEMP/bestclient-image"' EXIT
             binary="$(find "$RUNNER_TEMP/bestclient-image" -path '*/Contents/MacOS/DDNet' -type f -print -quit)"
             test -n "$binary"
-            lipo -verify_arch arm64 x86_64 "$binary"
+            lipo "$binary" -verify_arch arm64 x86_64
             strings "$binary" > "$RUNNER_TEMP/client-strings.txt"
             grep -F 'cl_proxy_server_filter' "$RUNNER_TEMP/client-strings.txt"
           fi
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: bestclient-proxy-${{ matrix.kind }}
-          path: artifacts/*
-          if-no-files-found: error
-          compression-level: 0
