@@ -76,10 +76,13 @@ jobs:
         shell: pwsh
         env:
           MSYS2_DIRECTORY: ${{ steps.msys2.outputs.msys2-location }}
+          RUSTFLAGS: -Ctarget-feature=+crt-static
         run: |
           $env:PATH = (Join-Path $env:MSYS2_DIRECTORY 'ucrt64/bin') + ';' + $env:PATH
           cmake -S upstream -B release-build -A x64 -DSERVER=OFF -DTOOLS=OFF -DDOWNLOAD_GTEST=OFF -DAUTOUPDATE=OFF -DPREFER_BUNDLED_LIBS=ON -DVULKAN=ON
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --build release-build --config Release --target package_zip --parallel 3
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $packages = @(Get-ChildItem release-build -Filter '*-win64.zip' -File)
           if ($packages.Count -ne 1) { throw 'Expected one Windows ZIP' }
           New-Item -ItemType Directory artifacts | Out-Null
