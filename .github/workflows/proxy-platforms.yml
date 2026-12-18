@@ -48,12 +48,13 @@ jobs:
           scripts/compile_libs/make_lib_ffmpeg_linux.sh "$RUNNER_TEMP/bestclient-ffmpeg"
           echo "FFMPEG_ROOT=$RUNNER_TEMP/bestclient-ffmpeg" >> "$GITHUB_ENV"
 
-      - name: Install Vulkan SDK for Windows
+      - name: Install Windows shader tools
         if: matrix.kind == 'windows'
-        uses: humbletim/install-vulkan-sdk@v1.2
+        id: msys2
+        uses: msys2/setup-msys2@v2
         with:
-          version: 1.3.296.0
-          cache: true
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-glslang mingw-w64-ucrt-x86_64-spirv-tools
 
       - name: Install macOS build tools
         if: matrix.kind == 'macos'
@@ -67,7 +68,10 @@ jobs:
       - name: Configure and package Windows
         if: matrix.kind == 'windows'
         shell: pwsh
+        env:
+          MSYS2_DIRECTORY: ${{ steps.msys2.outputs.msys2-location }}
         run: |
+          $env:PATH = (Join-Path $env:MSYS2_DIRECTORY 'ucrt64/bin') + ';' + $env:PATH
           cmake -S upstream -B release-build -A x64 -DSERVER=OFF -DTOOLS=OFF -DDOWNLOAD_GTEST=OFF -DAUTOUPDATE=OFF -DPREFER_BUNDLED_LIBS=ON -DVULKAN=ON
           cmake --build release-build --config Release --target package_zip --parallel 3
           $packages = @(Get-ChildItem release-build -Filter '*-win64.zip' -File)
