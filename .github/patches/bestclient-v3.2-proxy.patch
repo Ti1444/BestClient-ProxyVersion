@@ -1618,7 +1618,7 @@ index 8a0e6ac..6db9c87 100644
  	};
  
 diff --git a/src/game/client/components/menus_settings.cpp b/src/game/client/components/menus_settings.cpp
-index 7056a62..0fe7dc7 100644
+index 7056a62..08cb122 100644
 --- a/src/game/client/components/menus_settings.cpp
 +++ b/src/game/client/components/menus_settings.cpp
 @@ -6,8 +6,11 @@
@@ -1956,7 +1956,7 @@ index 7056a62..0fe7dc7 100644
 +	Password.VSplitRight(4.0f, &Password, nullptr);
 +	if(Ui()->DoButton_FontIcon(&s_PasswordEye, m_ProxyPasswordVisible ? FontIcon::EYE_SLASH : FontIcon::EYE, 0, &Eye, BUTTONFLAG_LEFT))
 +		m_ProxyPasswordVisible = !m_ProxyPasswordVisible;
-+	GameClient()->m_Tooltips.DoToolTip(&s_PasswordEye, &Eye, m_ProxyPasswordVisible ? Localize("Hide password") : Localize("Show password"));
++	Ui()->DoToolTip(&s_PasswordEye, &Eye, m_ProxyPasswordVisible ? Localize("Hide password") : Localize("Show password"));
 +	aFields[3].SetHidden(!m_ProxyPasswordVisible);
 +	Ui()->DoEditBox(&aFields[3], &Password, 14.0f);
 +
