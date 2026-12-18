@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 8774772..92898a6 100644
+index 8774772..f92c276 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -2650,6 +2650,8 @@ set_src(ENGINE_SHARED GLOB_RECURSE src/engine/shared
@@ -11,6 +11,15 @@ index 8774772..92898a6 100644
    network_server.cpp
    network_stun.cpp
    packer.cpp
+@@ -4309,7 +4311,7 @@ endfunction()
+ set(CPACK_PACKAGE_NAME "bestclient") # bestclient
+ set(CPACK_GENERATOR TGZ TXZ)
+ set(CPACK_ARCHIVE_COMPONENT_INSTALL ON)
+-if(TARGET_OS STREQUAL "mac")
++if(TARGET_OS STREQUAL "mac" OR MSVC)
+   set(CPACK_STRIP_FILES FALSE)
+ elseif(TARGET_OS STREQUAL "windows" AND TARGET_CPU_ARCHITECTURE STREQUAL "arm64")
+   set(CPACK_STRIP_FILES FALSE)
 diff --git a/data/languages/russian.txt b/data/languages/russian.txt
 index 43b5597..c087c27 100644
 --- a/data/languages/russian.txt
