@@ -2,7 +2,7 @@
   <img src="assets/bestclient-logo.png" alt="Логотип BestClient" width="640">
 
   <h1>BestClient Proxy Version</h1>
-  <p>Неофициальная сборка BestClient v3.1.1 для Windows x64 с вкладкой Proxy.</p>
+  <p>Неофициальная сборка BestClient v3.2 с вкладкой Proxy для Windows, Linux и macOS.</p>
 
   <a href="https://github.com/Ti1444/BestClient-ProxyVersion/archive/refs/heads/main.zip"><strong>Скачать Windows из main</strong></a>
   ·
@@ -13,7 +13,7 @@
 
 ## О проекте
 
-BestClient разработан командой **BestProject Team** и **RoflikBEST** на базе DDNet. Авторство клиента, логотипа и оригинального оформления принадлежит их создателям. Я перенёс в BestClient готовую вкладку **Proxy** и собрал версию для Windows. Автообновление отключено, чтобы официальный релиз не заменил сборку с этой вкладкой. [Оригинальный репозиторий](https://github.com/BestProjectTeam/BestClient) · [Релиз, на котором основана сборка](https://github.com/BestProjectTeam/BestClient/releases/tag/v3.1.1)
+BestClient разработан командой **BestProject Team** и **RoflikBEST** на базе DDNet. Авторство клиента, логотипа и оригинального оформления принадлежит их создателям. Я перенёс в BestClient готовую вкладку **Proxy** и собрал версии для Windows, Linux и macOS. Автообновление отключено, чтобы официальный релиз не заменил сборку с этой вкладкой. [Оригинальный репозиторий](https://github.com/BestProjectTeam/BestClient) · [Релиз, на котором основана сборка](https://github.com/BestProjectTeam/BestClient/releases/tag/v3.2)
 
 ## Вкладка Proxy
 
@@ -24,7 +24,7 @@ BestClient разработан командой **BestProject Team** и **Rofli
 
 ## Как запустить
 
-1. На странице репозитория нажми **Code → Download ZIP**. Распакуй архив, открой папку [BestClient-3.1.1-Proxy-win64](BestClient-3.1.1-Proxy-win64) и запусти `DDNet.exe`. DLL и папка `data` должны лежать рядом с ним.
+1. Скачай сборку для своей системы на странице [последнего релиза](https://github.com/Ti1444/BestClient-ProxyVersion/releases/latest). Для Windows можно также скачать репозиторий через **Code → Download ZIP**. Распакуй архив и запусти `DDNet.exe` из папки [BestClient-3.2-Proxy-win64](BestClient-3.2-Proxy-win64).
 2. Открой **Настройки → Proxy**, создай профиль и введи адрес и порт прокси.
 3. Нажми **Проверить прокси**, затем **Использовать профиль** и подключись к серверу. Для передачи игрового UDP нужен SOCKS5 с `UDP ASSOCIATE` или HTTP-прокси с `CONNECT-UDP`.
 
