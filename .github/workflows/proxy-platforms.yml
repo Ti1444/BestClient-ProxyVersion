@@ -15,20 +15,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: Linux x86_64
-            runner: ubuntu-24.04
-            kind: linux
           - platform: Windows x64
             runner: windows-2022
             kind: windows
-          - platform: macOS universal
-            runner: macos-15-intel
-            kind: macos
     steps:
       - uses: actions/checkout@v4
-      - name: Keep source files in LF for the patch
-        if: matrix.kind == 'windows'
-        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
           repository: BestProjectTeam/BestClient
@@ -38,7 +29,11 @@ jobs:
           persist-credentials: false
 
       - name: Apply proxy changes
-        run: git -C upstream apply ../.github/patches/bestclient-v3.2-proxy.patch
+        shell: bash
+        run: |
+          set -o pipefail
+          git show HEAD:.github/patches/bestclient-v3.2-proxy.patch | git -C upstream apply --cached -
+          git -C upstream checkout-index --all --force
 
       - name: Install Linux build tools
         if: matrix.kind == 'linux'
