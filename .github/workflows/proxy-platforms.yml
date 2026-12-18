@@ -1,7 +1,7 @@
-name: Build 3.1.1 + Proxy
+name: Build 3.2 + Proxy
 on:
   push:
-    branches: [build/proxy-3.1.1-platforms]
+    branches: [codex/proxy-3.2-platforms]
   workflow_dispatch:
 
 permissions:
@@ -18,27 +18,47 @@ jobs:
           - platform: Linux x86_64
             runner: ubuntu-24.04
             kind: linux
+          - platform: Windows x64
+            runner: windows-2022
+            kind: windows
           - platform: macOS universal
-            runner: macos-15
+            runner: macos-15-intel
             kind: macos
     steps:
       - uses: actions/checkout@v4
+      - name: Keep source files in LF for the patch
+        if: matrix.kind == 'windows'
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with:
           repository: BestProjectTeam/BestClient
-          ref: cf192e3fb8590dbe2e4f66a191aa6616beff6975
+          ref: 1cf8c01c4f19d88f33c75fca0137017f57f94093
           path: upstream
           submodules: recursive
           persist-credentials: false
 
       - name: Apply proxy changes
-        run: git -C upstream apply ../.github/patches/bestclient-v3.1.1-proxy.patch
+        run: git -C upstream apply ../.github/patches/bestclient-v3.2-proxy.patch
 
       - name: Install Linux build tools
         if: matrix.kind == 'linux'
         run: |
           sudo apt-get update -y
-          sudo apt-get install -y pkg-config ninja-build libcurl4-openssl-dev libdbus-1-dev libfreetype6-dev libnotify-dev libogg-dev libopus-dev libopusfile-dev libsdl2-dev libsqlite3-dev libpng-dev libvulkan-dev libglew-dev glslang-tools spirv-tools xz-utils
+          sudo apt-get install -y pkg-config ninja-build libcurl4-openssl-dev libdbus-1-dev libfreetype6-dev libnotify-dev libogg-dev libopus-dev libopusfile-dev libsdl2-dev libsqlite3-dev libpng-dev libvulkan-dev libglew-dev glslang-tools spirv-tools xz-utils nasm libx264-dev
+
+      - name: Build Linux FFmpeg with GIF support
+        if: matrix.kind == 'linux'
+        run: |
+          cd upstream
+          scripts/compile_libs/make_lib_ffmpeg_linux.sh "$RUNNER_TEMP/bestclient-ffmpeg"
+          echo "FFMPEG_ROOT=$RUNNER_TEMP/bestclient-ffmpeg" >> "$GITHUB_ENV"
+
+      - name: Install Vulkan SDK for Windows
+        if: matrix.kind == 'windows'
+        uses: humbletim/install-vulkan-sdk@v1.2
+        with:
+          version: 1.3.296.0
+          cache: true
 
       - name: Install macOS build tools
         if: matrix.kind == 'macos'
@@ -49,7 +69,19 @@ jobs:
           echo "$RUNNER_TEMP/dmg-tools/bin" >> "$GITHUB_PATH"
           rustup target add x86_64-apple-darwin aarch64-apple-darwin
 
+      - name: Configure and package Windows
+        if: matrix.kind == 'windows'
+        shell: pwsh
+        run: |
+          cmake -S upstream -B release-build -A x64 -DSERVER=OFF -DTOOLS=OFF -DDOWNLOAD_GTEST=OFF -DAUTOUPDATE=OFF -DPREFER_BUNDLED_LIBS=ON -DVULKAN=ON
+          cmake --build release-build --config Release --target package_zip --parallel 3
+          $packages = @(Get-ChildItem release-build -Filter '*-win64.zip' -File)
+          if ($packages.Count -ne 1) { throw 'Expected one Windows ZIP' }
+          New-Item -ItemType Directory artifacts | Out-Null
+          Copy-Item -LiteralPath $packages[0].FullName -Destination artifacts/BestClient-3.2-Proxy-win64.zip
+
       - name: Configure and package
+        if: matrix.kind != 'windows'
         shell: bash
         env:
           KIND: ${{ matrix.kind }}
@@ -61,16 +93,12 @@ jobs:
             args+=(-DDISCORD_DYNAMIC=ON -DVULKAN=ON "-DCURL_LIBRARY=/usr/lib/$multiarch/libcurl.so" "-DCURL_INCLUDEDIR=/usr/include/$multiarch")
             target=package_tar_xz
             suffix=linux_x86_64.tar.xz
-            asset=BestClient-3.1.1-Proxy-linux-x86_64.tar.xz
+            asset=BestClient-3.2-Proxy-linux-x86_64.tar.xz
           else
             args+=(-DPRECOMPILE_HEADERS=OFF '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DCMAKE_SYSTEM_IGNORE_PATH=/usr/lib -DCMAKE_FIND_FRAMEWORK=LAST "-DPNG_LIBRARY=$GITHUB_WORKSPACE/upstream/ddnet-libs/png/mac/libfat/libpng16.16.dylib" "-DPNG_INCLUDEDIR=$GITHUB_WORKSPACE/upstream/ddnet-libs/png/include")
             target=package_dmg
             suffix=macos.dmg
-            asset=BestClient-3.1.1-Proxy-macos.dmg
-          fi
-          if [[ "$KIND" == macos ]]; then
-            # Current dmgbuild versions no longer accept the legacy bzip2 image format.
-            python3 -c 'from pathlib import Path; p=Path("upstream/other/dmgsettings.py"); s=p.read_text(); assert "UDBZ" in s; p.write_text(s.replace("UDBZ", "UDZO"))'
+            asset=BestClient-3.2-Proxy-macos.dmg
           fi
           cmake -S upstream -B release-build "${args[@]}"
           cmake --build release-build --target "$target" --parallel 3
@@ -85,7 +113,14 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
+      - name: Verify Windows ZIP
+        if: matrix.kind == 'windows'
+        shell: pwsh
+        run: |
+          python -c "from zipfile import ZipFile; z=ZipFile('artifacts/BestClient-3.2-Proxy-win64.zip'); assert z.testzip() is None; exe, = [name for name in z.namelist() if name.endswith('/DDNet.exe')]; data=z.read(exe); assert data.startswith(b'MZ') and b'cl_proxy_server_filter' in data"
+
       - name: Verify package
+        if: matrix.kind != 'windows'
         shell: bash
         env:
           KIND: ${{ matrix.kind }}

@@ -1,0 +1,2046 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8774772..92898a6 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2650,6 +2650,8 @@ set_src(ENGINE_SHARED GLOB_RECURSE src/engine/shared
+   network_conn.cpp
+   network_console.cpp
+   network_console_conn.cpp
++  network_proxy.cpp
++  network_proxy.h
+   network_server.cpp
+   network_stun.cpp
+   packer.cpp
+diff --git a/data/languages/russian.txt b/data/languages/russian.txt
+index 43b5597..c087c27 100644
+--- a/data/languages/russian.txt
++++ b/data/languages/russian.txt
+@@ -2723,3 +2723,189 @@ not bound
+ 
+ Show cursor
+ == Показать курсор
++
++Press '%s' to show cursor.
++== Нажмите '%s', чтобы показать курсор.
++
++Next connection: Direct
++== Следующее подключение напрямую
++
++Next connection: Proxy %d
++== Следующее подключение через прокси %d
++
++Profile %d
++== Профиль %d
++
++Profile name
++== Название профиля
++
++Proxy URL
++== Адрес прокси
++
++Username
++== Имя пользователя
++
++Use profile
++== Использовать профиль
++
++Connect directly
++== Подключаться напрямую
++
++Clear profile
++== Очистить профиль
++
++SOCKS5 requires UDP ASSOCIATE. HTTP requires CONNECT-UDP (HTTP/1.1).
++== Для SOCKS5 нужен UDP ASSOCIATE. Для HTTP нужен CONNECT-UDP (HTTP/1.1).
++
++Passwords are kept for this session. Changes apply when you reconnect.
++== Пароли хранятся до выхода из игры. Изменения вступят в силу при переподключении.
++
++Default protocol
++== Протокол по умолчанию
++
++Proxy address
++== Адрес прокси
++
++Enter host:port or a full URL. A URL scheme overrides the default protocol.
++== Введите хост:порт или полный URL. Протокол из URL имеет приоритет.
++
++Enter the proxy address.
++== Введите адрес прокси.
++
++Select SOCKS5, HTTP or HTTPS for the proxy.
++== Выберите SOCKS5, HTTP или HTTPS для прокси.
++
++Enter proxy credentials in the Username and Password fields.
++== Введите данные прокси в поля «Имя пользователя» и «Пароль».
++
++Enter a proxy host and a valid port, for example 127.0.0.1:1080.
++== Введите хост и допустимый порт прокси, например 127.0.0.1:1080.
++
++Enter only the proxy host and port.
++== Укажите только хост и порт прокси.
++
++Connection type
++== Тип подключения
++
++Choose the connection type and enter host:port.
++== Выберите тип подключения и введите хост:порт.
++
++SOCKS5 proxy closed the connection or did not respond
++== Прокси SOCKS5 закрыл соединение или не ответил
++
++This port did not reply as SOCKS5. Check the proxy type and port.
++== Порт не отвечает по SOCKS5. Проверьте тип прокси и порт.
++
++SOCKS5 proxy accepts neither offered authentication method
++== Прокси SOCKS5 не принимает предложенные способы авторизации
++
++SOCKS5 proxy rejected access without credentials. Check login or IP authorization.
++== Прокси SOCKS5 отклонил вход без учётных данных. Проверьте логин или авторизацию по IP.
++
++SOCKS5 proxy closed the connection during authentication
++== Прокси SOCKS5 закрыл соединение во время авторизации
++
++SOCKS5 proxy rejected the credentials
++== Прокси SOCKS5 отклонил учётные данные
++
++Enter valid proxy credentials in both fields
++== Заполните оба поля авторизации прокси
++
++SOCKS5 proxy does not support UDP ASSOCIATE required for DDNet
++== Прокси SOCKS5 не поддерживает UDP ASSOCIATE, необходимый для DDNet
++
++SOCKS5 proxy policy denied UDP ASSOCIATE
++== Правила прокси SOCKS5 запрещают UDP ASSOCIATE
++
++SOCKS5 proxy could not establish UDP ASSOCIATE
++== Прокси SOCKS5 не смог открыть UDP ASSOCIATE
++
++Proxy profiles
++== Профили прокси
++
++Proxy settings
++== Настройки прокси
++
++Add proxy
++== Добавить прокси
++
++Add a proxy to get started.
++== Добавьте прокси, чтобы настроить подключение.
++
++Check all proxies
++== Проверить все прокси
++
++Check proxy
++== Проверить прокси
++
++Checking proxy…
++== Проверяем прокси…
++
++%d ms
++== %d мс
++
++Authorization: %s
++== Авторизация: %s
++
++Accepted
++== Пройдена
++
++Not required
++== Не требуется
++
++Rejected
++== Отклонена
++
++UDP: working   |   STUN ping: %d ms
++== UDP: работает   |   Пинг до STUN: %d мс
++
++UDP: unconfirmed   |   STUN ping: —
++== UDP: не подтверждён   |   Пинг до STUN: —
++
++Could not resolve the UDP test server
++== Не удалось найти адрес сервера для проверки UDP
++
++Could not send the UDP probe
++== Не удалось отправить тестовый пакет UDP
++
++No UDP reply from the STUN test server
++== Тестовый STUN-сервер не ответил по UDP
++
++Unknown
++== Неизвестно
++
++Show password
++== Показать пароль
++
++Hide password
++== Скрыть пароль
++
++Proxy server filters
++== Фильтры серверов для прокси
++
++Use proxy for all servers
++== Прокси для всех серверов
++
++Use proxy only for listed servers
++== Прокси только для серверов из списка
++
++Use proxy except for listed servers
++== Прокси для всех, кроме серверов из списка
++
++Server IP addresses and ports
++== IP-адреса и порты серверов
++
++Add selected server
++== Добавить выбранный сервер
++
++Select a server in the browser first.
++== Сначала выберите сервер в браузере.
++
++Enter valid server IP addresses with ports in the Proxy filter.
++== Укажите корректные IP-адреса серверов с портами в фильтре Proxy.
++
++The proxy server list is full.
++== Список серверов для прокси заполнен.
++
++Separate addresses with commas. The filter applies on the next connection.
++== Разделяйте адреса запятыми. Фильтр применяется при следующем подключении.
+diff --git a/src/base/net.cpp b/src/base/net.cpp
+index 04efd4c..a9bf567 100644
+--- a/src/base/net.cpp
++++ b/src/base/net.cpp
+@@ -48,7 +48,8 @@ static NETSTATS network_stats = {0};
+ #ifdef CONF_PLATFORM_LINUX
+ static constexpr size_t VLEN = 128;
+ #endif
+-static constexpr size_t PACKETSIZE = 1400;
++// SOCKS5 adds up to 22 bytes to a maximum-sized DDNet datagram.
++static constexpr size_t PACKETSIZE = 1400 + 22;
+ 
+ typedef struct
+ {
+@@ -120,6 +121,7 @@ struct NETSOCKET_INTERNAL
+ 	bool broken;
+ 
+ 	NETSOCKET_BUFFER buffer;
++	INetDatagramTransport *m_pTransport = nullptr;
+ };
+ static NETSOCKET_INTERNAL invalid_socket = {NETTYPE_INVALID, -1, -1, -1, -1, false};
+ 
+@@ -1051,8 +1053,15 @@ static void priv_net_udp_send_failed(NETSOCKET sock, const NETADDR *addr)
+ 	log_error("net", "Socket was closed by the operating system, sending to %s failed (%s)", aAddr, net_error_message().c_str());
+ }
+ 
++void net_udp_set_transport(NETSOCKET Socket, INetDatagramTransport *pTransport)
++{
++	Socket->m_pTransport = pTransport;
++}
++
+ int net_udp_send(NETSOCKET sock, const NETADDR *addr, const void *data, int size)
+ {
++	if(sock->m_pTransport)
++		return sock->m_pTransport->Send(*addr, data, size);
+ 	int d = -1;
+ 
+ 	if(addr->type & NETTYPE_IPV4)
+@@ -1164,6 +1173,8 @@ int net_udp_send(NETSOCKET sock, const NETADDR *addr, const void *data, int size
+ 
+ int net_udp_recv(NETSOCKET sock, NETADDR *addr, unsigned char **data)
+ {
++	if(sock->m_pTransport)
++		return sock->m_pTransport->Recv(addr, data);
+ 	static const auto &&update_stats = [](int bytes) {
+ 		network_stats.recv_bytes += bytes;
+ 		network_stats.recv_packets++;
+diff --git a/src/base/net.h b/src/base/net.h
+index ffcfd47..1bb8c71 100644
+--- a/src/base/net.h
++++ b/src/base/net.h
+@@ -35,6 +35,17 @@
+  */
+ extern const NETADDR NETADDR_ZEROED;
+ 
++class INetDatagramTransport
++{
++public:
++	virtual ~INetDatagramTransport() = default;
++	virtual int Send(const NETADDR &Addr, const void *pData, int Size) = 0;
++	virtual int Recv(NETADDR *pAddr, unsigned char **ppData) = 0;
++};
++
++// The caller owns the transport and must detach it before destroying it.
++void net_udp_set_transport(NETSOCKET Socket, INetDatagramTransport *pTransport);
++
+ #ifdef CONF_FAMILY_UNIX
+ /**
+  * @ingroup Network-Unix-Sockets
+diff --git a/src/engine/client/client.cpp b/src/engine/client/client.cpp
+index 5e26b1d..f15d087 100644
+--- a/src/engine/client/client.cpp
++++ b/src/engine/client/client.cpp
+@@ -43,6 +43,7 @@
+ #include <engine/shared/assertion_logger.h>
+ #include <engine/shared/compression.h>
+ #include <engine/shared/config.h>
++#include <engine/shared/network_proxy.h>
+ #include <engine/shared/demo.h>
+ #include <engine/shared/fifo.h>
+ #include <engine/shared/filecollection.h>
+@@ -706,7 +707,6 @@ void CClient::Connect(const char *pAddress, const char *pPassword)
+ 	mem_zero(aConnectAddrs, sizeof(aConnectAddrs));
+ 	const char *pNextAddr = pAddress;
+ 	char aBuffer[128];
+-	bool OnlySixup = true;
+ 	while((pNextAddr = str_next_token(pNextAddr, ",", aBuffer, sizeof(aBuffer))))
+ 	{
+ 		NETADDR NextAddr;
+@@ -732,18 +732,11 @@ void CClient::Connect(const char *pAddress, const char *pPassword)
+ 		}
+ 		if(Sixup)
+ 			NextAddr.type |= NETTYPE_TW7;
+-		else
+-			OnlySixup = false;
+ 
+ 		char aNextAddr[NETADDR_MAXSTRSIZE];
+ 		net_addr_str(&NextAddr, aNextAddr, sizeof(aNextAddr), true);
+ 		log_debug("client", "resolved connect address '%s' to %s", aBuffer, aNextAddr);
+ 
+-		if(NextAddr == LastAddr)
+-		{
+-			m_SendPassword = true;
+-		}
+-
+ 		aConnectAddrs[NumConnectAddrs] = NextAddr;
+ 		NumConnectAddrs += 1;
+ 	}
+@@ -759,6 +752,33 @@ void CClient::Connect(const char *pAddress, const char *pPassword)
+ 		return;
+ 	}
+ 
++	const int ProxyProfileIndex = g_Config.m_ClProxyProfile;
++	bool UseProxy = ProxyProfileIndex != 0;
++	if(UseProxy && g_Config.m_ClProxyServerFilter != 0)
++	{
++		std::vector<NETADDR> vFilteredServers;
++		if(!ParseProxyServerList(g_Config.m_ClProxyServers, vFilteredServers))
++		{
++			SWarning Warning(Localize("Proxy server filters"), Localize("Enter valid server IP addresses with ports in the Proxy filter."));
++			Warning.m_AutoHide = false;
++			AddWarning(Warning);
++			return;
++		}
++		const auto ShouldProxy = [&](NETADDR Addr) {
++			Addr.type &= ~NETTYPE_TW7;
++			const bool Listed = std::find(vFilteredServers.begin(), vFilteredServers.end(), Addr) != vFilteredServers.end();
++			return g_Config.m_ClProxyServerFilter == 1 ? Listed : !Listed;
++		};
++		// Choose one route for the connection and keep fallback addresses on that route.
++		UseProxy = ShouldProxy(aConnectAddrs[0]);
++		NumConnectAddrs = static_cast<int>(std::remove_if(aConnectAddrs, aConnectAddrs + NumConnectAddrs,
++			[&](const NETADDR &Addr) { return ShouldProxy(Addr) != UseProxy; }) - aConnectAddrs);
++	}
++	const bool OnlySixup = std::all_of(aConnectAddrs, aConnectAddrs + NumConnectAddrs,
++		[](const NETADDR &Addr) { return (Addr.type & NETTYPE_TW7) != 0; });
++	if(std::find(aConnectAddrs, aConnectAddrs + NumConnectAddrs, LastAddr) != aConnectAddrs + NumConnectAddrs)
++		m_SendPassword = true;
++
+ 	m_ConnectionId = RandomUuid();
+ 	ServerInfoRequest();
+ 
+@@ -793,7 +813,13 @@ void CClient::Connect(const char *pAddress, const char *pPassword)
+ 	m_CanReceiveServerCapabilities = true;
+ 
+ 	m_Sixup = OnlySixup;
+-	if(m_Sixup)
++	if(UseProxy)
++	{
++		const auto Profile = ProxyProfile(ProxyProfileIndex);
++		const SProxyConfig Config{Profile.m_pUrl, Profile.m_pUser, Profile.m_pPassword, *Profile.m_pDefaultProtocol};
++		m_aNetClient[CONN_MAIN].ConnectProxy(Engine(), Config, aConnectAddrs, NumConnectAddrs, m_Sixup);
++	}
++	else if(m_Sixup)
+ 	{
+ 		m_aNetClient[CONN_MAIN].Connect7(aConnectAddrs, NumConnectAddrs);
+ 	}
+@@ -932,7 +958,9 @@ void CClient::DummyConnect()
+ 
+ 	m_DummyConnecting = true;
+ 	// connect to the server
+-	if(IsSixup())
++	if(const auto *pProxy = m_aNetClient[CONN_MAIN].ProxyConfig())
++		m_aNetClient[CONN_DUMMY].ConnectProxy(Engine(), *pProxy, m_aNetClient[CONN_MAIN].ServerAddress(), 1, IsSixup());
++	else if(IsSixup())
+ 		m_aNetClient[CONN_DUMMY].Connect7(m_aNetClient[CONN_MAIN].ServerAddress(), 1);
+ 	else
+ 		m_aNetClient[CONN_DUMMY].Connect(m_aNetClient[CONN_MAIN].ServerAddress(), 1);
+@@ -3129,7 +3157,7 @@ void CClient::Update()
+ 			}
+ 
+ 			// fetch server info if we don't have it
+-			if(m_CurrentServerInfoRequestTime >= 0 &&
++			if(!m_aNetClient[CONN_MAIN].ProxyConfig() && m_CurrentServerInfoRequestTime >= 0 &&
+ 				time_get() > m_CurrentServerInfoRequestTime)
+ 			{
+ 				m_ServerBrowser.RequestCurrentServer(ServerAddress());
+@@ -3137,7 +3165,7 @@ void CClient::Update()
+ 			}
+ 
+ 			// periodically ping server
+-			if(m_CurrentServerNextPingTime >= 0 &&
++			if((m_ServerCapabilities.m_PingEx || !m_aNetClient[CONN_MAIN].ProxyConfig()) && m_CurrentServerNextPingTime >= 0 &&
+ 				time_get() > m_CurrentServerNextPingTime)
+ 			{
+ 				int64_t NowPing = time_get();
+diff --git a/src/engine/shared/config_variables.h b/src/engine/shared/config_variables.h
+index c6ec7a8..aa701d3 100644
+--- a/src/engine/shared/config_variables.h
++++ b/src/engine/shared/config_variables.h
+@@ -228,7 +228,31 @@ MACRO_CONFIG_STR(ClDummy7SkinEyes, dummy7_skin_eyes, protocol7::MAX_SKIN_ARRAY_S
+ // MACRO_CONFIG_STR(ClCensorUrl, cl_censor_url, 100, "https://info.ddnet.org/censor.json", CFGFLAG_CLIENT | CFGFLAG_SAVE, "URL used to download words to censor (must start with https://)")
+ 
+ MACRO_CONFIG_INT(UiPage, ui_page, 6, 6, 13, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Interface page")
+-MACRO_CONFIG_INT(UiSettingsPage, ui_settings_page, 0, 0, 15, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Interface settings page") // bestclient
++MACRO_CONFIG_INT(ClProxyServerFilter, cl_proxy_server_filter, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Proxy server filter (0 all, 1 only listed, 2 except listed)")
++MACRO_CONFIG_STR(ClProxyServers, cl_proxy_servers, 2048, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Comma-separated game server IP addresses and ports")
++MACRO_CONFIG_INT(ClProxyProfile, cl_proxy_profile, 0, 0, 5, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Active proxy profile (0 is direct)")
++MACRO_CONFIG_STR(ClProxyName1, cl_proxy_name_1, 64, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 1 name")
++MACRO_CONFIG_INT(ClProxyProtocol1, cl_proxy_protocol_1, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Protocol for proxy profile 1 without a URL scheme")
++MACRO_CONFIG_STR(ClProxyUrl1, cl_proxy_url_1, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 1 url")
++MACRO_CONFIG_STR(ClProxyUser1, cl_proxy_user_1, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 1 user")
++MACRO_CONFIG_STR(ClProxyName2, cl_proxy_name_2, 64, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 2 name")
++MACRO_CONFIG_INT(ClProxyProtocol2, cl_proxy_protocol_2, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Protocol for proxy profile 2 without a URL scheme")
++MACRO_CONFIG_STR(ClProxyUrl2, cl_proxy_url_2, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 2 url")
++MACRO_CONFIG_STR(ClProxyUser2, cl_proxy_user_2, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 2 user")
++MACRO_CONFIG_STR(ClProxyName3, cl_proxy_name_3, 64, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 3 name")
++MACRO_CONFIG_INT(ClProxyProtocol3, cl_proxy_protocol_3, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Protocol for proxy profile 3 without a URL scheme")
++MACRO_CONFIG_STR(ClProxyUrl3, cl_proxy_url_3, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 3 url")
++MACRO_CONFIG_STR(ClProxyUser3, cl_proxy_user_3, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 3 user")
++MACRO_CONFIG_STR(ClProxyName4, cl_proxy_name_4, 64, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 4 name")
++MACRO_CONFIG_INT(ClProxyProtocol4, cl_proxy_protocol_4, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Protocol for proxy profile 4 without a URL scheme")
++MACRO_CONFIG_STR(ClProxyUrl4, cl_proxy_url_4, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 4 url")
++MACRO_CONFIG_STR(ClProxyUser4, cl_proxy_user_4, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 4 user")
++MACRO_CONFIG_STR(ClProxyName5, cl_proxy_name_5, 64, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 5 name")
++MACRO_CONFIG_INT(ClProxyProtocol5, cl_proxy_protocol_5, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Protocol for proxy profile 5 without a URL scheme")
++MACRO_CONFIG_STR(ClProxyUrl5, cl_proxy_url_5, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 5 url")
++MACRO_CONFIG_STR(ClProxyUser5, cl_proxy_user_5, 256, "", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_NONTEEHISTORIC, "Proxy profile 5 user")
++
++MACRO_CONFIG_INT(UiSettingsPage, ui_settings_page, 0, 0, 16, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Interface settings page") // bestclient
+ MACRO_CONFIG_INT(UiToolboxPage, ui_toolbox_page, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Toolbox page")
+ MACRO_CONFIG_STR(UiServerAddress, ui_server_address, 1024, "localhost:8303", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_INSENSITIVE, "Interface server address")
+ MACRO_CONFIG_INT(UiMousesens, ui_mousesens, 200, 1, 100000, CFGFLAG_SAVE | CFGFLAG_CLIENT, "Mouse sensitivity for menus/editor")
+diff --git a/src/engine/shared/network.h b/src/engine/shared/network.h
+index ee6672c..699b52d 100644
+--- a/src/engine/shared/network.h
++++ b/src/engine/shared/network.h
+@@ -7,6 +7,8 @@
+ #include "stun.h"
+ 
+ #include <base/net.h>
++
++#include <memory>
+ #include <base/types.h>
+ 
+ #include <array>
+@@ -608,6 +610,10 @@ private:
+ 	std::vector<CConnlessPacketInfo> m_ConnlessPackets;
+ };
+ 
++class CNetProxy;
++class IEngine;
++struct SProxyConfig;
++
+ // client side
+ class CNetClient
+ {
+@@ -617,6 +623,10 @@ class CNetClient
+ 	CNetTokenCache m_TokenCache;
+ 
+ 	CStun *m_pStun = nullptr;
++	std::shared_ptr<CNetProxy> m_pProxy;
++	const char *m_pProxyError = nullptr;
++	bool m_ProxyPending = false;
++	bool m_ProxySixup = false;
+ 
+ public:
+ 	NETSOCKET m_Socket = nullptr;
+@@ -629,6 +639,9 @@ public:
+ 	void Connect(const NETADDR *pAddr, int NumAddrs);
+ 	void Connect7(const NETADDR *pAddr, int NumAddrs);
+ 
++	void ConnectProxy(IEngine *pEngine, const SProxyConfig &Config, const NETADDR *pAddr, int NumAddrs, bool Sixup);
++	const SProxyConfig *ProxyConfig() const;
++
+ 	// communication
+ 	int Recv(CNetChunk *pChunk, SECURITY_TOKEN *pResponseToken, bool Sixup);
+ 	int Send(CNetChunk *pChunk);
+diff --git a/src/engine/shared/network_client.cpp b/src/engine/shared/network_client.cpp
+index ad06897..152be75 100644
+--- a/src/engine/shared/network_client.cpp
++++ b/src/engine/shared/network_client.cpp
+@@ -1,6 +1,7 @@
+ /* (c) Magnus Auvinen. See licence.txt in the root of the distribution for more information. */
+ /* If you are missing that file, acquire a complete release at teeworlds.com.                */
+ #include "network.h"
++#include "network_proxy.h"
+ 
+ #include <base/dbg.h>
+ #include <base/mem.h>
+@@ -8,6 +9,7 @@
+ #include <base/time.h>
+ #include <base/types.h>
+ 
++#include <engine/engine.h>
+ #include <engine/shared/protocol7.h>
+ 
+ bool CNetClient::Open(NETADDR BindAddr)
+@@ -36,6 +38,13 @@ void CNetClient::Close()
+ 	{
+ 		return;
+ 	}
++	if(m_pProxy)
++	{
++		net_udp_set_transport(m_Socket, nullptr);
++		m_pProxy->Abort();
++		m_pProxy.reset();
++		m_ProxyPending = false;
++	}
+ 	if(m_pStun)
+ 	{
+ 		delete m_pStun;
+@@ -48,34 +57,86 @@ void CNetClient::Close()
+ void CNetClient::Disconnect(const char *pReason)
+ {
+ 	m_Connection.Disconnect(pReason);
++	if(m_pProxy)
++	{
++		net_udp_set_transport(m_Socket, nullptr);
++		m_pProxy->Abort();
++		m_pProxy.reset();
++		m_ProxyPending = false;
++	}
+ }
+ 
+ void CNetClient::Update()
+ {
++	if(m_ProxyPending)
++	{
++		if(m_pProxy->State() != IJob::STATE_DONE)
++			return;
++		m_ProxyPending = false;
++		m_pProxyError = m_pProxy->Error();
++		if(m_pProxyError)
++		{
++			Disconnect(m_pProxyError);
++			return;
++		}
++		net_udp_set_transport(m_Socket, m_pProxy.get());
++		const auto &vAddresses = m_pProxy->Addresses();
++		if(m_ProxySixup)
++			Connect7(vAddresses.data(), static_cast<int>(vAddresses.size()));
++		else
++			Connect(vAddresses.data(), static_cast<int>(vAddresses.size()));
++	}
++	if(m_pProxy && m_pProxy->Error())
++	{
++		m_pProxyError = m_pProxy->Error();
++		Disconnect(m_pProxyError);
++		return;
++	}
+ 	m_Connection.Update();
+ 	if(m_Connection.State() == CNetConnection::EState::ERROR)
+ 		Disconnect(m_Connection.ErrorString());
+-	m_pStun->Update();
++	if(!m_pProxy)
++		m_pStun->Update();
+ 	m_TokenCache.Update();
+ }
+ 
+ void CNetClient::Connect(const NETADDR *pAddr, int NumAddrs)
+ {
++	m_pProxyError = nullptr;
+ 	m_Connection.Connect(pAddr, NumAddrs);
+ }
+ 
+ void CNetClient::Connect7(const NETADDR *pAddr, int NumAddrs)
+ {
++	m_pProxyError = nullptr;
+ 	m_Connection.Connect7(pAddr, NumAddrs);
+ }
+ 
++void CNetClient::ConnectProxy(IEngine *pEngine, const SProxyConfig &Config, const NETADDR *pAddr, int NumAddrs, bool Sixup)
++{
++	ResetErrorString();
++	m_PacketChunkUnpacker.Reset();
++	m_pProxy = std::make_shared<CNetProxy>(Config, pAddr, NumAddrs);
++	m_ProxySixup = Sixup;
++	m_ProxyPending = true;
++	pEngine->AddJob(m_pProxy);
++}
++
++const SProxyConfig *CNetClient::ProxyConfig() const
++{
++	return m_pProxy ? &m_pProxy->Config() : nullptr;
++}
++
+ void CNetClient::ResetErrorString()
+ {
++	m_pProxyError = nullptr;
+ 	m_Connection.ResetErrorString();
+ }
+ 
+ int CNetClient::Recv(CNetChunk *pChunk, SECURITY_TOKEN *pResponseToken, bool Sixup)
+ {
++	if(m_ProxyPending)
++		return 0;
+ 	while(true)
+ 	{
+ 		// Unpack next chunk from stored packet if available
+@@ -103,7 +164,7 @@ int CNetClient::Recv(CNetChunk *pChunk, SECURITY_TOKEN *pResponseToken, bool Six
+ 		if(Bytes <= 0)
+ 			break;
+ 
+-		if(m_pStun->OnPacket(Addr, pData, Bytes))
++		if(!m_pProxy && m_pStun->OnPacket(Addr, pData, Bytes))
+ 		{
+ 			continue;
+ 		}
+@@ -191,6 +252,8 @@ int CNetClient::Send(CNetChunk *pChunk)
+ 
+ int CNetClient::State()
+ {
++	if(m_ProxyPending)
++		return NETSTATE_CONNECTING;
+ 	if(m_Connection.State() == CNetConnection::EState::ONLINE)
+ 		return NETSTATE_ONLINE;
+ 	if(m_Connection.State() == CNetConnection::EState::OFFLINE)
+@@ -210,7 +273,7 @@ bool CNetClient::GotProblems(int64_t MaxLatency) const
+ 
+ const char *CNetClient::ErrorString() const
+ {
+-	return m_Connection.ErrorString();
++	return m_pProxyError ? m_pProxyError : m_Connection.ErrorString();
+ }
+ 
+ void CNetClient::FeedStunServer(NETADDR StunServer)
+diff --git a/src/engine/shared/network_proxy.cpp b/src/engine/shared/network_proxy.cpp
+new file mode 100644
+index 0000000..087126b
+--- /dev/null
++++ b/src/engine/shared/network_proxy.cpp
+@@ -0,0 +1,769 @@
++#include "network_proxy.h"
++
++#include "config.h"
++
++#include <base/str.h>
++
++#include <algorithm>
++
++bool ParseProxyServerList(const char *pList, std::vector<NETADDR> &vServers)
++{
++	vServers.clear();
++	char aToken[sizeof(g_Config.m_ClProxyServers)];
++	while((pList = str_next_token(pList, ", \t\r\n", aToken, sizeof(aToken))))
++	{
++		NETADDR Addr;
++		char aHost[NETADDR_MAXSTRSIZE];
++		const int Url = net_addr_from_url(&Addr, aToken, aHost, sizeof(aHost));
++		if(Url < 0 || (Url > 0 && net_addr_from_str(&Addr, aToken) != 0) || Addr.port == 0)
++			return false;
++		// The IPv6 parser accepts trailing bytes after the port. Rules require an exact endpoint.
++		const std::string_view Host = Url == 0 ? aHost : aToken;
++		const auto Port = Host.substr(Host.rfind(':') + 1);
++		if(Port.empty() || Port.find_first_not_of("0123456789") != std::string_view::npos)
++			return false;
++		Addr.type &= ~NETTYPE_TW7;
++		if(std::find(vServers.begin(), vServers.end(), Addr) == vServers.end())
++			vServers.push_back(Addr);
++	}
++	return true;
++}
++
++SProxyProfile ProxyProfile(int Index)
++{
++	// Passwords remain in process memory for this session.
++	static char s_aaPasswords[5][256];
++	static_assert(std::size(s_aaPasswords) == PROXY_PROFILE_COUNT);
++	SProxyProfile aProfiles[] = {
++		{g_Config.m_ClProxyName1, g_Config.m_ClProxyUrl1, g_Config.m_ClProxyUser1, s_aaPasswords[0], &g_Config.m_ClProxyProtocol1},
++		{g_Config.m_ClProxyName2, g_Config.m_ClProxyUrl2, g_Config.m_ClProxyUser2, s_aaPasswords[1], &g_Config.m_ClProxyProtocol2},
++		{g_Config.m_ClProxyName3, g_Config.m_ClProxyUrl3, g_Config.m_ClProxyUser3, s_aaPasswords[2], &g_Config.m_ClProxyProtocol3},
++		{g_Config.m_ClProxyName4, g_Config.m_ClProxyUrl4, g_Config.m_ClProxyUser4, s_aaPasswords[3], &g_Config.m_ClProxyProtocol4},
++		{g_Config.m_ClProxyName5, g_Config.m_ClProxyUrl5, g_Config.m_ClProxyUser5, s_aaPasswords[4], &g_Config.m_ClProxyProtocol5},
++	};
++	return aProfiles[Index - 1];
++}
++
++static std::string_view TrimProxyAddress(std::string_view Address)
++{
++	constexpr auto WHITESPACE = " \t\r\n";
++	const auto First = Address.find_first_not_of(WHITESPACE);
++	return First == std::string_view::npos ? std::string_view{} :
++						 Address.substr(First, Address.find_last_not_of(WHITESPACE) - First + 1);
++}
++
++int ProxyAddressProtocol(std::string_view Address)
++{
++	Address = TrimProxyAddress(Address);
++	const auto Separator = Address.find("://");
++	if(Separator == std::string_view::npos)
++		return -1;
++	const auto Scheme = Address.substr(0, Separator);
++	const auto IsScheme = [&](std::string_view Name) {
++		return Scheme.size() == Name.size() && str_comp_nocase_num(Scheme.data(), Name.data(), static_cast<int>(Name.size())) == 0;
++	};
++	if(IsScheme("socks5") || IsScheme("socks5h") || IsScheme("socks"))
++		return 0;
++	if(IsScheme("http"))
++		return 1;
++	if(IsScheme("https"))
++		return 2;
++	return -1;
++}
++
++std::string_view ProxyAddressWithoutScheme(std::string_view Address)
++{
++	Address = TrimProxyAddress(Address);
++	const auto Separator = Address.find("://");
++	return Separator == std::string_view::npos ? Address : Address.substr(Separator + 3);
++}
++
++#if !defined(CONF_PLATFORM_EMSCRIPTEN)
++#include "network.h"
++#include "stun.h"
++
++#include <base/mem.h>
++
++#include <curl/curl.h>
++
++#include <algorithm>
++#include <array>
++#include <memory>
++#include <string_view>
++#include <thread>
++
++using namespace std::chrono_literals;
++
++CNetProxy::CNetProxy(const SProxyConfig &Config, const NETADDR *pAddrs, int NumAddrs) :
++	m_Config(Config),
++	m_vAddresses(pAddrs, pAddrs + NumAddrs)
++{
++	Abortable(true);
++	static_assert(sizeof(m_aDatagram) == NET_MAX_PACKETSIZE);
++}
++
++CNetProxy::CNetProxy(const SProxyConfig &Config) :
++	m_Config(Config),
++	m_CheckOnly(true)
++{
++	Abortable(true);
++}
++
++CNetProxy::~CNetProxy()
++{
++	CloseTransport();
++}
++
++void CNetProxy::CloseTransport()
++{
++	if(m_pCurl)
++		curl_easy_cleanup(m_pCurl);
++	if(m_Udp)
++		net_udp_close(m_Udp);
++	m_pCurl = nullptr;
++	m_Udp = nullptr;
++}
++
++bool CNetProxy::OpenStream(const std::string &Url)
++{
++	if(m_pCurl)
++		curl_easy_cleanup(m_pCurl);
++	m_pCurl = curl_easy_init();
++	if(!m_pCurl)
++		return false;
++
++	// Use libcurl for DNS, TCP and TLS, then exchange the proxy protocol on the stream.
++	curl_easy_setopt(m_pCurl, CURLOPT_URL, Url.c_str());
++	curl_easy_setopt(m_pCurl, CURLOPT_PROXY, "");
++	curl_easy_setopt(m_pCurl, CURLOPT_NOSIGNAL, 1L);
++	curl_easy_setopt(m_pCurl, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
++	curl_easy_setopt(m_pCurl, CURLOPT_CONNECT_ONLY, 1L);
++	curl_easy_setopt(m_pCurl, CURLOPT_TIMEOUT_MS, 4000L);
++	curl_easy_setopt(m_pCurl, CURLOPT_TCP_NODELAY, 1L);
++	curl_easy_setopt(m_pCurl, CURLOPT_NOPROGRESS, 0L);
++	curl_easy_setopt(m_pCurl, CURLOPT_XFERINFODATA, this);
++	curl_easy_setopt(m_pCurl, CURLOPT_XFERINFOFUNCTION, +[](void *pUser, curl_off_t, curl_off_t, curl_off_t, curl_off_t) -> int { return static_cast<CNetProxy *>(pUser)->State() == STATE_ABORTED; });
++	return curl_easy_perform(m_pCurl) == CURLE_OK;
++}
++
++bool CNetProxy::Transfer(void *pData, size_t Size, bool Send)
++{
++	auto *pBytes = static_cast<unsigned char *>(pData);
++	while(Size && State() != STATE_ABORTED && std::chrono::steady_clock::now() < m_Deadline)
++	{
++		size_t Count = 0;
++		const CURLcode Result = Send ? curl_easy_send(m_pCurl, pBytes, Size, &Count) : curl_easy_recv(m_pCurl, pBytes, Size, &Count);
++		if(Result == CURLE_AGAIN)
++		{
++			std::this_thread::sleep_for(5ms);
++			continue;
++		}
++		if(Result != CURLE_OK || Count == 0)
++			return false;
++		pBytes += Count;
++		Size -= Count;
++	}
++	return Size == 0;
++}
++
++bool CNetProxy::OpenSocks()
++{
++	const bool HasCredentials = !m_Config.m_User.empty();
++	unsigned char aHello[] = {5, 1, 0, 0};
++	if(HasCredentials)
++	{
++		aHello[1] = 2;
++		aHello[2] = 2;
++	}
++	unsigned char aReply[4];
++	m_pError = "SOCKS5 proxy closed the connection or did not respond";
++	if(!Transfer(aHello, HasCredentials ? sizeof(aHello) : 3, true) || !Transfer(aReply, 2, false))
++		return false;
++	if(aReply[0] != 5)
++	{
++		m_pError = "This port did not reply as SOCKS5. Check the proxy type and port.";
++		return false;
++	}
++	if(aReply[1] == 0xff || (aReply[1] != 0 && !(HasCredentials && aReply[1] == 2)))
++	{
++		m_Authorization = EProxyAuthorization::REJECTED;
++		m_pError = HasCredentials ? "SOCKS5 proxy accepts neither offered authentication method" :
++					    "SOCKS5 proxy rejected access without credentials. Check login or IP authorization.";
++		return false;
++	}
++
++	const bool UseCredentials = aReply[1] == 2;
++	if(UseCredentials)
++	{
++		m_pError = "SOCKS5 proxy closed the connection during authentication";
++		std::vector<unsigned char> vAuth = {1, static_cast<unsigned char>(m_Config.m_User.size())};
++		vAuth.insert(vAuth.end(), m_Config.m_User.begin(), m_Config.m_User.end());
++		vAuth.push_back(static_cast<unsigned char>(m_Config.m_Password.size()));
++		vAuth.insert(vAuth.end(), m_Config.m_Password.begin(), m_Config.m_Password.end());
++		if(!Transfer(vAuth.data(), vAuth.size(), true) || !Transfer(aReply, 2, false))
++			return false;
++		if(aReply[0] != 1 || aReply[1] != 0)
++		{
++			m_Authorization = EProxyAuthorization::REJECTED;
++			m_pError = "SOCKS5 proxy rejected the credentials";
++			return false;
++		}
++	}
++
++	m_Authorization = UseCredentials ? EProxyAuthorization::ACCEPTED : EProxyAuthorization::NOT_REQUIRED;
++
++	char *pPrimaryIp = nullptr;
++	NETADDR ProxyAddr = {};
++	if(curl_easy_getinfo(m_pCurl, CURLINFO_PRIMARY_IP, &pPrimaryIp) != CURLE_OK || !pPrimaryIp)
++		return false;
++	const std::string ProxyIp = pPrimaryIp;
++	const std::string NumericIp = ProxyIp.find(':') == std::string::npos ? ProxyIp : "[" + ProxyIp + "]";
++	if(net_addr_from_str(&ProxyAddr, NumericIp.c_str()) != 0)
++		return false;
++
++	m_pError = "SOCKS5 proxy could not establish UDP ASSOCIATE";
++	unsigned char aRequest[22] = {5, 3, 0, static_cast<unsigned char>(ProxyAddr.type == NETTYPE_IPV6 ? 4 : 1)};
++	if(!Transfer(aRequest, ProxyAddr.type == NETTYPE_IPV6 ? 22 : 10, true) ||
++		!Transfer(aReply, sizeof(aReply), false) || aReply[0] != 5 || aReply[2] != 0)
++		return false;
++	if(aReply[1] != 0)
++	{
++		if(aReply[1] == 7)
++			m_pError = "SOCKS5 proxy does not support UDP ASSOCIATE required for DDNet";
++		else if(aReply[1] == 2)
++			m_pError = "SOCKS5 proxy policy denied UDP ASSOCIATE";
++		return false;
++	}
++
++	if(aReply[3] == 3)
++	{
++		unsigned char Length;
++		char aHost[256];
++		if(!Transfer(&Length, 1, false) || Length == 0 || !Transfer(aHost, Length, false))
++			return false;
++		aHost[Length] = 0;
++		if(net_host_lookup(aHost, &m_Relay, NETTYPE_ALL) != 0)
++			return false;
++	}
++	else if(aReply[3] == 1 || aReply[3] == 4)
++	{
++		m_Relay.type = aReply[3] == 1 ? NETTYPE_IPV4 : NETTYPE_IPV6;
++		const int IpSize = aReply[3] == 1 ? 4 : 16;
++		if(!Transfer(m_Relay.ip, IpSize, false))
++			return false;
++		if(std::all_of(m_Relay.ip, m_Relay.ip + IpSize, [](unsigned char Byte) { return Byte == 0; }))
++			m_Relay = ProxyAddr;
++	}
++	else
++		return false;
++
++	unsigned char aPort[2];
++	if(!Transfer(aPort, sizeof(aPort), false))
++		return false;
++	m_Relay.port = (aPort[0] << 8) | aPort[1];
++	NETADDR Bind = {};
++	Bind.type = m_Relay.type;
++	return m_Relay.port != 0 && (m_Udp = net_udp_create(Bind)) != nullptr;
++}
++
++static bool HeaderHasUpgrade(std::string_view Value)
++{
++	while(!Value.empty())
++	{
++		const auto Comma = Value.find(',');
++		const auto Token = Value.substr(0, Comma);
++		const auto First = Token.find_first_not_of(" \t");
++		const auto Last = Token.find_last_not_of(" \t");
++		if(First != std::string_view::npos && Last - First + 1 == 7 &&
++			str_comp_nocase_num(Token.data() + First, "upgrade", 7) == 0)
++			return true;
++		if(Comma == std::string_view::npos)
++			break;
++		Value.remove_prefix(Comma + 1);
++	}
++	return false;
++}
++
++bool CNetProxy::OpenHttp(const std::string &Url, const std::string &Authority, const NETADDR &Target)
++{
++	char aHost[NETADDR_MAXSTRSIZE];
++	net_addr_str(&Target, aHost, sizeof(aHost), false);
++	std::string Host = aHost;
++	if(Host.starts_with('[') && Host.ends_with(']'))
++		Host = Host.substr(1, Host.size() - 2);
++
++	char *pEscaped = curl_easy_escape(m_pCurl, Host.c_str(), static_cast<int>(Host.size()));
++	if(!pEscaped)
++		return false;
++	std::string Request = "GET " + Url + "/.well-known/masque/udp/" + pEscaped + "/" + std::to_string(Target.port) + "/ HTTP/1.1\r\n";
++	curl_free(pEscaped);
++	Request += "Host: " + Authority + "\r\nConnection: Upgrade\r\nUpgrade: connect-udp\r\nCapsule-Protocol: ?1\r\n";
++	Request += HttpAuthHeader() + "\r\n";
++	const auto Response = ReadHttpHeaders(Request);
++	const auto Status = Response.substr(0, Response.find("\r\n"));
++	if(Status.starts_with("HTTP/1.1 407 ") || Status.starts_with("HTTP/1.0 407 "))
++	{
++		m_Authorization = EProxyAuthorization::REJECTED;
++		m_pError = "HTTP proxy requires valid authentication";
++	}
++	if(!Status.starts_with("HTTP/1.1 101 "))
++		return false;
++
++	bool Upgrade = false;
++	bool Connection = false;
++	bool Capsules = false;
++	for(size_t Start = Status.size() + 2; Start < Response.size();)
++	{
++		const auto End = std::min(Response.find("\r\n", Start), Response.size());
++		std::string Header(Response.substr(Start, End - Start));
++		Start = End + 2;
++		const auto Colon = Header.find(':');
++		if(Colon == std::string::npos)
++			return false;
++		const auto ValueStart = Header.find_first_not_of(" \t", Colon + 1);
++		if(ValueStart == std::string::npos)
++			continue;
++		const auto ValueEnd = Header.find_last_not_of(" \t");
++		const auto Name = Header.substr(0, Colon);
++		const auto Value = Header.substr(ValueStart, ValueEnd - ValueStart + 1);
++		if(str_comp_nocase(Name.c_str(), "upgrade") == 0)
++			Upgrade = str_comp_nocase(Value.c_str(), "connect-udp") == 0;
++		else if(str_comp_nocase(Name.c_str(), "connection") == 0)
++			Connection |= HeaderHasUpgrade(Value);
++		else if(str_comp_nocase(Name.c_str(), "capsule-protocol") == 0)
++			Capsules = Value == "?1" || Value.starts_with("?1;");
++	}
++
++	m_vInput.erase(m_vInput.begin(), m_vInput.begin() + Response.size() + 4);
++	m_Authorization = m_Config.m_User.empty() ? EProxyAuthorization::NOT_REQUIRED : EProxyAuthorization::ACCEPTED;
++	return Upgrade && Connection && Capsules;
++}
++
++std::string CNetProxy::HttpAuthHeader() const
++{
++	if(m_Config.m_User.empty())
++		return {};
++	const auto Credentials = m_Config.m_User + ":" + m_Config.m_Password;
++	std::array<char, 685> aEncoded;
++	str_base64(aEncoded.data(), aEncoded.size(), Credentials.data(), static_cast<int>(Credentials.size()));
++	return std::string("Proxy-Authorization: Basic ") + aEncoded.data() + "\r\n";
++}
++
++std::string_view CNetProxy::ReadHttpHeaders(std::string &Request)
++{
++	if(!Transfer(Request.data(), Request.size(), true))
++		return {};
++	m_vInput.clear();
++	while(m_vInput.size() < 16384 && State() != STATE_ABORTED && std::chrono::steady_clock::now() < m_Deadline)
++	{
++		unsigned char aChunk[2048];
++		size_t Count = 0;
++		const auto Result = curl_easy_recv(m_pCurl, aChunk, sizeof(aChunk), &Count);
++		if(Result == CURLE_AGAIN)
++		{
++			std::this_thread::sleep_for(5ms);
++			continue;
++		}
++		if(Result != CURLE_OK || Count == 0)
++			return {};
++		m_vInput.insert(m_vInput.end(), aChunk, aChunk + Count);
++		const std::string_view Response(reinterpret_cast<const char *>(m_vInput.data()), m_vInput.size());
++		const auto End = Response.find("\r\n\r\n");
++		if(End != std::string_view::npos)
++			return Response.substr(0, End);
++	}
++	return {};
++}
++
++void CNetProxy::CheckHttpAuthorization(const std::string &Url)
++{
++	if(State() == STATE_ABORTED || !OpenStream(Url))
++		return;
++	m_Deadline = std::chrono::steady_clock::now() + 3s;
++	std::string Request = "CONNECT example.com:443 HTTP/1.1\r\nHost: example.com:443\r\n" + HttpAuthHeader() + "\r\n";
++	const auto Reply = ReadHttpHeaders(Request);
++	if(Reply.starts_with("HTTP/1.1 200 ") || Reply.starts_with("HTTP/1.0 200 "))
++		m_Authorization = m_Config.m_User.empty() ? EProxyAuthorization::NOT_REQUIRED : EProxyAuthorization::ACCEPTED;
++	else if(Reply.starts_with("HTTP/1.1 407 ") || Reply.starts_with("HTTP/1.0 407 "))
++		m_Authorization = EProxyAuthorization::REJECTED;
++}
++
++struct SProxyEndpoint
++{
++	bool m_Socks = false;
++	std::string m_Authority;
++	std::string m_Url;
++};
++
++static const char *ParseProxyAddress(std::string_view Address, int DefaultProtocol, SProxyEndpoint &Endpoint)
++{
++	Address = TrimProxyAddress(Address);
++	if(Address.empty())
++		return "Enter the proxy address.";
++	int Protocol = std::clamp(DefaultProtocol, 0, 2);
++	if(Address.find("://") != std::string_view::npos)
++	{
++		Protocol = ProxyAddressProtocol(Address);
++		if(Protocol < 0)
++			return "Select SOCKS5, HTTP or HTTPS for the proxy.";
++		Address = ProxyAddressWithoutScheme(Address);
++	}
++	Endpoint.m_Socks = Protocol == 0;
++
++	if(Address.find('@') != std::string_view::npos)
++		return "Enter proxy credentials in the Username and Password fields.";
++
++	const std::string StreamScheme = Protocol == 2 ? "https" : "http";
++	const std::string RawUrl = StreamScheme + "://" + std::string(Address);
++	std::unique_ptr<CURLU, decltype(&curl_url_cleanup)> pUrl(curl_url(), curl_url_cleanup);
++	if(!pUrl || curl_url_set(pUrl.get(), CURLUPART_URL, RawUrl.c_str(), CURLU_DISALLOW_USER) != CURLUE_OK)
++		return "Enter a proxy host and a valid port, for example 127.0.0.1:1080.";
++	auto Part = [&](CURLUPart Which) {
++		char *pValue = nullptr;
++		curl_url_get(pUrl.get(), Which, &pValue, 0);
++		std::string Value = pValue ? pValue : "";
++		curl_free(pValue);
++		return Value;
++	};
++	const auto Host = Part(CURLUPART_HOST);
++	const auto Port = Part(CURLUPART_PORT);
++	if(Host.empty() || Port == "0")
++		return "Enter a proxy host and a valid port, for example 127.0.0.1:1080.";
++	if(Part(CURLUPART_PATH) != "/" || Address.find_first_of("?#") != std::string_view::npos)
++		return "Enter only the proxy host and port.";
++	Endpoint.m_Authority = Host + (Port.empty() ? (Endpoint.m_Socks ? ":1080" : "") : ":" + Port);
++	Endpoint.m_Url = StreamScheme + "://" + Endpoint.m_Authority;
++	return nullptr;
++}
++
++const char *ValidateProxyAddress(std::string_view Address, int DefaultProtocol)
++{
++	SProxyEndpoint Endpoint;
++	return ParseProxyAddress(Address, DefaultProtocol, Endpoint);
++}
++
++void CNetProxy::Run()
++{
++	if(!m_CheckOnly)
++	{
++		OpenTunnel();
++		return;
++	}
++
++	NETADDR Target;
++	if(net_host_lookup("stun.l.google.com:19302", &Target, NETTYPE_IPV4) != 0)
++	{
++		m_pError = "Could not resolve the UDP test server";
++		return;
++	}
++	m_vAddresses = {Target};
++	OpenTunnel();
++	if(!m_pError)
++		CheckUdp();
++	CloseTransport();
++}
++
++void CNetProxy::CheckUdp()
++{
++	const NETADDR Target = m_vAddresses.front();
++	for(int Attempt = 0; Attempt < 2 && State() != STATE_ABORTED; ++Attempt)
++	{
++		CStunData Transaction;
++		unsigned char aRequest[32];
++		const int Size = static_cast<int>(StunMessagePrepare(aRequest, sizeof(aRequest), &Transaction));
++		const auto Started = std::chrono::steady_clock::now();
++		if(Send(Target, aRequest, Size) < 0)
++		{
++			if(!m_pError)
++				m_pError = "Could not send the UDP probe";
++			return;
++		}
++
++		while(State() != STATE_ABORTED && std::chrono::steady_clock::now() - Started < 2s)
++		{
++			NETADDR Source, Reflected;
++			unsigned char *pPacket;
++			const int Received = Recv(&Source, &pPacket);
++			bool Success;
++			if(Received > 0 && Source == Target &&
++				!StunMessageParse(pPacket, Received, &Transaction, &Success, &Reflected) && Success)
++			{
++				m_PingMs = static_cast<int>(std::chrono::round<std::chrono::milliseconds>(std::chrono::steady_clock::now() - Started).count());
++				return;
++			}
++			if(m_pError)
++				return;
++			std::this_thread::sleep_for(2ms);
++		}
++	}
++	m_pError = "No UDP reply from the STUN test server";
++}
++
++void CNetProxy::OpenTunnel()
++{
++	SProxyEndpoint Endpoint;
++	m_pError = ParseProxyAddress(m_Config.m_Url, m_Config.m_DefaultProtocol, Endpoint);
++	if(m_pError)
++		return;
++	m_Socks = Endpoint.m_Socks;
++	if(m_Config.m_User.size() > 255 || m_Config.m_Password.size() > 255 ||
++		(m_Config.m_User.empty() && !m_Config.m_Password.empty()) || (m_Socks && !m_Config.m_User.empty() && m_Config.m_Password.empty()))
++	{
++		m_pError = "Enter valid proxy credentials in both fields";
++		return;
++	}
++
++	std::erase_if(m_vAddresses, [](const NETADDR &Addr) { return !(Addr.type & (NETTYPE_IPV4 | NETTYPE_IPV6)); });
++	if(m_vAddresses.empty())
++	{
++		m_pError = "Proxy requires a UDP server address";
++		return;
++	}
++	m_pError = "Could not connect to proxy";
++	if(m_Socks)
++	{
++		if(!OpenStream(Endpoint.m_Url))
++			return;
++		m_Deadline = std::chrono::steady_clock::now() + 4s;
++		if(OpenSocks())
++			m_pError = nullptr;
++		return;
++	}
++
++	// HTTP establishes one tunnel for the selected destination.
++	const auto Deadline = std::chrono::steady_clock::now() + 8s;
++	for(const auto Target : m_vAddresses)
++	{
++		if(State() == STATE_ABORTED || std::chrono::steady_clock::now() >= Deadline)
++			break;
++		if(!OpenStream(Endpoint.m_Url))
++			break;
++		m_pError = "HTTP proxy did not accept CONNECT-UDP (HTTP/1.1)";
++		m_Deadline = std::min(Deadline, std::chrono::steady_clock::now() + 4s);
++		if(OpenHttp(Endpoint.m_Url, Endpoint.m_Authority, Target))
++		{
++			m_vAddresses = {Target};
++			m_pError = nullptr;
++			return;
++		}
++	}
++	if(m_CheckOnly && m_Authorization == EProxyAuthorization::UNKNOWN)
++		CheckHttpAuthorization(Endpoint.m_Url);
++}
++
++bool CNetProxy::Accepts(const NETADDR &Addr) const
++{
++	return std::any_of(m_vAddresses.begin(), m_vAddresses.end(), [&](NETADDR Target) {
++		Target.type &= ~NETTYPE_TW7;
++		NETADDR Peer = Addr;
++		Peer.type &= ~NETTYPE_TW7;
++		return Peer == Target;
++	});
++}
++
++bool CNetProxy::FlushHttp()
++{
++	while(!m_SendQueue.empty())
++	{
++		const auto &vFront = m_SendQueue.front();
++		size_t Count = 0;
++		const auto Result = curl_easy_send(m_pCurl, vFront.data() + m_SendOffset, vFront.size() - m_SendOffset, &Count);
++		if(Result == CURLE_AGAIN)
++			return true;
++		if(Result != CURLE_OK || Count == 0)
++			return false;
++		m_SendOffset += Count;
++		if(m_SendOffset == vFront.size())
++		{
++			m_SendQueue.pop_front();
++			m_SendOffset = 0;
++		}
++	}
++	return true;
++}
++
++int CNetProxy::Send(const NETADDR &Addr, const void *pData, int Size)
++{
++	if(m_pError || Size <= 0 || Size > NET_MAX_PACKETSIZE || !Accepts(Addr))
++		return -1;
++	const auto *pBytes = static_cast<const unsigned char *>(pData);
++	if(!m_Socks)
++	{
++		if(m_SendQueue.size() >= 64)
++			return -1;
++		const int Length = Size + 1;
++		std::vector<unsigned char> vCapsule = {0, static_cast<unsigned char>(Length < 64 ? Length : 0x40 | (Length >> 8))};
++		if(Length >= 64)
++			vCapsule.push_back(Length & 0xff);
++		vCapsule.push_back(0);
++		vCapsule.insert(vCapsule.end(), pBytes, pBytes + Size);
++		m_SendQueue.push_back(std::move(vCapsule));
++		if(!FlushHttp())
++		{
++			m_pError = "HTTP proxy tunnel closed";
++			return -1;
++		}
++		return Size;
++	}
++
++	const bool Ipv6 = (Addr.type & NETTYPE_IPV6) != 0;
++	const int IpSize = Ipv6 ? 16 : 4;
++	unsigned char aPacket[22 + NET_MAX_PACKETSIZE] = {0, 0, 0, static_cast<unsigned char>(Ipv6 ? 4 : 1)};
++	mem_copy(aPacket + 4, Addr.ip, IpSize);
++	aPacket[4 + IpSize] = Addr.port >> 8;
++	aPacket[5 + IpSize] = Addr.port & 0xff;
++	mem_copy(aPacket + 6 + IpSize, pData, Size);
++	return net_udp_send(m_Udp, &m_Relay, aPacket, Size + 6 + IpSize) >= 0 ? Size : -1;
++}
++
++static bool ReadVarInt(const std::vector<unsigned char> &vInput, size_t &Offset, uint64_t &Value)
++{
++	if(Offset == vInput.size())
++		return false;
++	const size_t Size = size_t{1} << (vInput[Offset] >> 6);
++	if(vInput.size() - Offset < Size)
++		return false;
++	Value = vInput[Offset++] & 0x3f;
++	for(size_t i = 1; i < Size; ++i)
++		Value = (Value << 8) | vInput[Offset++];
++	return true;
++}
++
++int CNetProxy::RecvHttp()
++{
++	if(!FlushHttp())
++		return -1;
++	for(int i = 0; i < 32; ++i)
++	{
++		if(m_SkipCapsule)
++		{
++			const auto Drop = static_cast<size_t>(std::min<uint64_t>(m_SkipCapsule, m_vInput.size()));
++			m_vInput.erase(m_vInput.begin(), m_vInput.begin() + Drop);
++			m_SkipCapsule -= Drop;
++		}
++
++		size_t Offset = 0;
++		uint64_t Type, Length;
++		if(!m_SkipCapsule && ReadVarInt(m_vInput, Offset, Type) && ReadVarInt(m_vInput, Offset, Length))
++		{
++			if(Type != 0 || Length == 0 || Length > sizeof(m_aDatagram) + 8)
++			{
++				m_SkipCapsule = Length;
++				m_vInput.erase(m_vInput.begin(), m_vInput.begin() + Offset);
++				continue;
++			}
++			if(m_vInput.size() - Offset >= Length)
++			{
++				const size_t End = Offset + static_cast<size_t>(Length);
++				uint64_t Context;
++				const bool Valid = ReadVarInt(m_vInput, Offset, Context) && Context == 0 && Offset < End && End - Offset <= sizeof(m_aDatagram);
++				const int Size = Valid ? static_cast<int>(End - Offset) : 0;
++				if(Valid)
++					mem_copy(m_aDatagram, m_vInput.data() + Offset, Size);
++				m_vInput.erase(m_vInput.begin(), m_vInput.begin() + End);
++				if(Valid)
++					return Size;
++				continue;
++			}
++		}
++
++		unsigned char aChunk[2048];
++		size_t Count = 0;
++		const auto Result = curl_easy_recv(m_pCurl, aChunk, sizeof(aChunk), &Count);
++		if(Result == CURLE_AGAIN)
++			return 0;
++		if(Result != CURLE_OK || Count == 0)
++			return -1;
++		m_vInput.insert(m_vInput.end(), aChunk, aChunk + Count);
++	}
++	return 0;
++}
++
++int CNetProxy::Recv(NETADDR *pAddr, unsigned char **ppData)
++{
++	if(m_pError)
++		return 0;
++	if(!m_Socks)
++	{
++		const int Size = RecvHttp();
++		if(Size < 0)
++			m_pError = "HTTP proxy tunnel closed";
++		*pAddr = m_vAddresses.front();
++		*ppData = m_aDatagram;
++		return std::max(Size, 0);
++	}
++
++	unsigned char ControlByte;
++	size_t Count = 0;
++	if(curl_easy_recv(m_pCurl, &ControlByte, 1, &Count) != CURLE_AGAIN)
++	{
++		m_pError = "SOCKS5 UDP association closed";
++		return 0;
++	}
++
++	for(int i = 0; i < 32; ++i)
++	{
++		NETADDR From;
++		unsigned char *pPacket;
++		const int Size = net_udp_recv(m_Udp, &From, &pPacket);
++		if(Size <= 0)
++			return 0;
++		if(From != m_Relay || Size < 10 || pPacket[0] != 0 || pPacket[1] != 0 || pPacket[2] != 0)
++			continue;
++		if(pPacket[3] != 1 && pPacket[3] != 4)
++			continue;
++		const bool Ipv6 = pPacket[3] == 4;
++		const int IpSize = Ipv6 ? 16 : 4;
++		const int HeaderSize = 6 + IpSize;
++		if(Size <= HeaderSize || Size - HeaderSize > NET_MAX_PACKETSIZE)
++			continue;
++		NETADDR Addr = {};
++		Addr.type = Ipv6 ? NETTYPE_IPV6 : NETTYPE_IPV4;
++		mem_copy(Addr.ip, pPacket + 4, IpSize);
++		Addr.port = (pPacket[4 + IpSize] << 8) | pPacket[5 + IpSize];
++		if(!Accepts(Addr))
++			continue;
++		*pAddr = Addr;
++		*ppData = pPacket + HeaderSize;
++		return Size - HeaderSize;
++	}
++	return 0;
++}
++
++#else
++
++const char *ValidateProxyAddress(std::string_view Address, int DefaultProtocol)
++{
++	return "Game proxies are unavailable in the web client";
++}
++
++CNetProxy::CNetProxy(const SProxyConfig &Config, const NETADDR *pAddrs, int NumAddrs) :
++	m_Config(Config),
++	m_vAddresses(pAddrs, pAddrs + NumAddrs)
++{
++}
++
++CNetProxy::CNetProxy(const SProxyConfig &Config) :
++	m_Config(Config),
++	m_CheckOnly(true)
++{
++}
++
++CNetProxy::~CNetProxy() = default;
++
++void CNetProxy::Run()
++{
++	m_pError = "Game proxies are unavailable in the web client";
++}
++
++int CNetProxy::Send(const NETADDR &Addr, const void *pData, int Size)
++{
++	return -1;
++}
++
++int CNetProxy::Recv(NETADDR *pAddr, unsigned char **ppData)
++{
++	return 0;
++}
++
++#endif
+diff --git a/src/engine/shared/network_proxy.h b/src/engine/shared/network_proxy.h
+new file mode 100644
+index 0000000..25f6985
+--- /dev/null
++++ b/src/engine/shared/network_proxy.h
+@@ -0,0 +1,98 @@
++#ifndef ENGINE_SHARED_NETWORK_PROXY_H
++#define ENGINE_SHARED_NETWORK_PROXY_H
++
++#include "jobs.h"
++
++#include <base/net.h>
++
++#include <chrono>
++#include <deque>
++#include <string>
++#include <string_view>
++#include <vector>
++
++struct SProxyConfig
++{
++	std::string m_Url;
++	std::string m_User;
++	std::string m_Password;
++	int m_DefaultProtocol = 0;
++};
++
++struct SProxyProfile
++{
++	char *m_pName;
++	char *m_pUrl;
++	char *m_pUser;
++	char *m_pPassword;
++	int *m_pDefaultProtocol;
++};
++
++// Server rules are exact IP/port matches, independent of the Teeworlds protocol version.
++bool ParseProxyServerList(const char *pList, std::vector<NETADDR> &vServers);
++
++SProxyProfile ProxyProfile(int Index);
++inline constexpr int PROXY_PROFILE_COUNT = 5;
++inline constexpr const char *PROXY_PROTOCOLS[] = {"SOCKS5", "HTTP", "HTTPS"};
++// A full URL can be pasted into a profile. Its scheme is imported into the type selector.
++int ProxyAddressProtocol(std::string_view Address);
++std::string_view ProxyAddressWithoutScheme(std::string_view Address);
++const char *ValidateProxyAddress(std::string_view Address, int DefaultProtocol);
++
++enum class EProxyAuthorization
++{
++	UNKNOWN,
++	ACCEPTED,
++	NOT_REQUIRED,
++	REJECTED,
++};
++
++class CNetProxy final : public IJob, public INetDatagramTransport
++{
++public:
++	CNetProxy(const SProxyConfig &Config, const NETADDR *pAddrs, int NumAddrs);
++	explicit CNetProxy(const SProxyConfig &Config);
++	~CNetProxy() override;
++	EProxyAuthorization Authorization() const { return m_Authorization; }
++	int PingMs() const { return m_PingMs; }
++	const SProxyConfig &Config() const { return m_Config; }
++	const char *Error() const { return m_pError; }
++	const std::vector<NETADDR> &Addresses() const { return m_vAddresses; }
++	int Send(const NETADDR &Addr, const void *pData, int Size) override;
++	int Recv(NETADDR *pAddr, unsigned char **ppData) override;
++
++private:
++	void Run() override;
++	void OpenTunnel();
++	void CheckUdp();
++	void CheckHttpAuthorization(const std::string &Url);
++	void CloseTransport();
++	std::string HttpAuthHeader() const;
++	std::string_view ReadHttpHeaders(std::string &Request);
++	bool OpenStream(const std::string &Url);
++	bool OpenSocks();
++	bool OpenHttp(const std::string &Url, const std::string &Authority, const NETADDR &Target);
++	bool Transfer(void *pData, size_t Size, bool Send);
++	int RecvHttp();
++	bool FlushHttp();
++	bool Accepts(const NETADDR &Addr) const;
++
++	SProxyConfig m_Config;
++	std::vector<NETADDR> m_vAddresses;
++	bool m_CheckOnly = false;
++	EProxyAuthorization m_Authorization = EProxyAuthorization::UNKNOWN;
++	int m_PingMs = -1;
++	bool m_Socks = false;
++	void *m_pCurl = nullptr;
++	NETSOCKET m_Udp = nullptr;
++	NETADDR m_Relay = {};
++	std::chrono::steady_clock::time_point m_Deadline;
++	const char *m_pError = nullptr;
++	std::vector<unsigned char> m_vInput;
++	std::deque<std::vector<unsigned char>> m_SendQueue;
++	size_t m_SendOffset = 0;
++	uint64_t m_SkipCapsule = 0;
++	unsigned char m_aDatagram[1400];
++};
++
++#endif
+diff --git a/src/game/client/components/bestclient/ui_theme/settings_nav.cpp b/src/game/client/components/bestclient/ui_theme/settings_nav.cpp
+index d012541..f25d641 100644
+--- a/src/game/client/components/bestclient/ui_theme/settings_nav.cpp
++++ b/src/game/client/components/bestclient/ui_theme/settings_nav.cpp
+@@ -44,6 +44,7 @@ namespace BestClientUiTheme
+ 		SETTINGS_NAV_LEAF_DDNET,
+ 		SETTINGS_NAV_LEAF_ASSETS,
+ 		SETTINGS_NAV_LEAF_CREDITS,
++		SETTINGS_NAV_LEAF_PROXY,
+ 	};
+ 	static const int s_aTclientLeaves[] = {
+ 		SETTINGS_NAV_LEAF_TC_SETTINGS,
+@@ -118,6 +119,9 @@ namespace BestClientUiTheme
+ 		case SETTINGS_NAV_LEAF_ASSETS:
+ 			Target.m_SettingsPage = CMenus::SETTINGS_ASSETS;
+ 			break;
++		case SETTINGS_NAV_LEAF_PROXY:
++			Target.m_SettingsPage = CMenus::SETTINGS_PROXY;
++			break;
+ 		case SETTINGS_NAV_LEAF_CREDITS:
+ 			Target.m_SettingsPage = CMenus::SETTINGS_CREDITS;
+ 			break;
+@@ -219,6 +223,7 @@ namespace BestClientUiTheme
+ 		case CMenus::SETTINGS_SOUND: return SETTINGS_NAV_LEAF_SOUND;
+ 		case CMenus::SETTINGS_DDNET: return SETTINGS_NAV_LEAF_DDNET;
+ 		case CMenus::SETTINGS_ASSETS: return SETTINGS_NAV_LEAF_ASSETS;
++		case CMenus::SETTINGS_PROXY: return SETTINGS_NAV_LEAF_PROXY;
+ 		case CMenus::SETTINGS_CREDITS: return SETTINGS_NAV_LEAF_CREDITS;
+ 		case CMenus::SETTINGS_PROFILES: return SETTINGS_NAV_LEAF_TC_PROFILE;
+ 		case CMenus::SETTINGS_CONFIGS: return SETTINGS_NAV_LEAF_TC_CONFIGS;
+@@ -398,6 +403,7 @@ void CMenus::RenderSettingsNavNewStyle(CUIRect &TabBar)
+ 		case SETTINGS_NAV_LEAF_SOUND: return Localize("Sound");
+ 		case SETTINGS_NAV_LEAF_DDNET: return Localize("DDNet");
+ 		case SETTINGS_NAV_LEAF_ASSETS: return Localize("Assets");
++		case SETTINGS_NAV_LEAF_PROXY: return "Proxy";
+ 		case SETTINGS_NAV_LEAF_CREDITS: return Localize("Credits");
+ 		case SETTINGS_NAV_LEAF_TC_SETTINGS: return TCLocalize("Settings");
+ 		case SETTINGS_NAV_LEAF_TC_BIND_WHEEL: return TCLocalize("Bind Wheel");
+@@ -601,6 +607,11 @@ void CMenus::RenderSettingsPage(CUIRect MainView)
+ 		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_RESERVED0);
+ 		RenderTraining(MainView);
+ 	}
++	else if(g_Config.m_UiSettingsPage == SETTINGS_PROXY)
++	{
++		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_DDNET);
++		RenderSettingsProxy(MainView);
++	}
+ 	else if(g_Config.m_UiSettingsPage == SETTINGS_CREDITS)
+ 	{
+ 		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_CREDITS);
+diff --git a/src/game/client/components/bestclient/ui_theme/settings_nav.h b/src/game/client/components/bestclient/ui_theme/settings_nav.h
+index ced8c5f..0faa929 100644
+--- a/src/game/client/components/bestclient/ui_theme/settings_nav.h
++++ b/src/game/client/components/bestclient/ui_theme/settings_nav.h
+@@ -44,6 +44,7 @@ namespace BestClientUiTheme
+ 		SETTINGS_NAV_LEAF_BC_CONFIGS,
+ 		SETTINGS_NAV_LEAF_BC_TRAINING,
+ 		SETTINGS_NAV_LEAF_BC_INFO,
++		SETTINGS_NAV_LEAF_PROXY,
+ 		SETTINGS_NAV_LEAF_COUNT,
+ 	};
+ 
+diff --git a/src/game/client/components/menus.cpp b/src/game/client/components/menus.cpp
+index a39160f..b3f6ea9 100644
+--- a/src/game/client/components/menus.cpp
++++ b/src/game/client/components/menus.cpp
+@@ -1422,7 +1422,7 @@ void CMenus::RenderPopupFullscreen(CUIRect Screen)
+ 	else if(m_Popup == POPUP_DISCONNECTED)
+ 	{
+ 		pTitle = Localize("Disconnected");
+-		pExtraText = Client()->ErrorString();
++		pExtraText = Localize(Client()->ErrorString());
+ 		pButtonText = Localize("Ok");
+ 		if(Client()->ReconnectTime() > 0)
+ 		{
+@@ -2730,8 +2730,11 @@ void CMenus::OnRender()
+ 		if(IsActive())
+ 			Ui()->DoBackButton();
+ 
++		m_ProxySettingsRendered = false;
+ 		if(IsActive() || Client()->State() == IClient::STATE_DEMOPLAYBACK)
+ 			Render();
++		if(!m_ProxySettingsRendered)
++			m_ProxyPasswordVisible = false;
+ 
+ 		if(ShowAspectConfirmOverlay && IsActive())
+ 		{
+diff --git a/src/game/client/components/menus.h b/src/game/client/components/menus.h
+index 8a0e6ac..6db9c87 100644
+--- a/src/game/client/components/menus.h
++++ b/src/game/client/components/menus.h
+@@ -205,6 +205,8 @@ protected:
+ 	int m_GamePage;
+ 	int m_Popup;
+ 	bool m_ShowStart;
++	bool m_ProxySettingsRendered = false;
++	bool m_ProxyPasswordVisible = false;
+ 	bool m_MenuActive;
+ 
+ 	bool m_DummyNamePlatePreview = false;
+@@ -634,6 +636,7 @@ protected:
+ 
+ 	// found in menus_settings.cpp
+ 	void RenderSettings(CUIRect MainView);
++	void RenderSettingsProxy(CUIRect MainView);
+ 	bool RenderHslaScrollbars(CUIRect *pRect, unsigned int *pColor, bool Alpha, float DarkestLight);
+ 
+ 	// found in menus_settings_assets.cpp
+@@ -845,6 +848,7 @@ public:
+ 		// bestclient
+ 		SETTINGS_TRAINING,
+ 		// bestclient
++		SETTINGS_PROXY,
+ 		SETTINGS_LENGTH,
+ 	};
+ 
+diff --git a/src/game/client/components/menus_settings.cpp b/src/game/client/components/menus_settings.cpp
+index 7056a62..0fe7dc7 100644
+--- a/src/game/client/components/menus_settings.cpp
++++ b/src/game/client/components/menus_settings.cpp
+@@ -6,8 +6,11 @@
+ #include <base/math.h>
+ #include <base/str.h>
+ 
++#include <engine/engine.h>
++#include <engine/font_icons.h>
+ #include <engine/graphics.h>
+ #include <engine/shared/config.h>
++#include <engine/shared/network_proxy.h>
+ // bestclient
+ #include <engine/updater.h>
+ 
+@@ -18,6 +21,7 @@
+ #include <game/client/components/menu_background.h>
+ #include <game/client/gameclient.h>
+ #include <game/client/ui.h>
++#include <game/client/ui_scrollregion.h>
+ #include <game/client/ui_listbox.h> // bestclient
+ // bestclient
+ #include <game/client/components/bestclient/settings_search.h>
+@@ -155,7 +159,8 @@ void CMenus::RenderSettings(CUIRect MainView)
+ 			Localize("Profiles"), // TClient
+ 			Localize("Configs"), // TClient
+ 			Localize("Credits"), // bestclient
+-			BcLocalize("Training")};
++			BcLocalize("Training"),
++			"Proxy"};
+ 		const float TabHeight = std::min(36.0f, (TabBar.h - 14.0f) / (SETTINGS_LENGTH - 2)); // bestclient
+ 		static CButtonContainer s_aTabButtons[SETTINGS_LENGTH];
+ 		const int TabCorners = NavOnLeft ? IGraphics::CORNER_L : IGraphics::CORNER_R;
+@@ -475,3 +480,392 @@ bool CMenus::RenderHslaScrollbars(CUIRect *pRect, unsigned int *pColor, bool Alp
+ 	}
+ 	return PrevPackedColor != *pColor;
+ }
++
++void CMenus::RenderSettingsProxy(CUIRect MainView)
++{
++	constexpr int Slots = PROXY_PROFILE_COUNT;
++	static int s_Edited = g_Config.m_ClProxyProfile;
++	static CButtonContainer s_aProfiles[Slots];
++	static CButtonContainer s_Add, s_Use, s_Direct, s_Clear, s_Check, s_CheckAll, s_PasswordEye;
++	static std::shared_ptr<CNetProxy> s_apChecks[Slots];
++	static CUi::SDropDownState s_aProtocolMenus[Slots];
++	static CScrollRegion s_aProtocolScrollRegions[Slots];
++	static const char *s_pAddressError = nullptr;
++	static CLineInput s_aFields[Slots][4];
++	static bool s_ShowFilters = false;
++	static CButtonContainer s_Filters, s_AddServer;
++	static CUi::SDropDownState s_FilterMode;
++	static CScrollRegion s_FilterModeScrollRegion;
++	static CLineInput s_ServerList;
++	static const char *s_pFilterError = nullptr;
++
++	m_ProxySettingsRendered = true;
++	const int PreviouslyEdited = s_Edited;
++
++	const auto FindCheck = [&](int Index) -> const CNetProxy * {
++		const auto &pCheck = s_apChecks[Index - 1];
++		if(!pCheck)
++			return nullptr;
++		const auto Profile = ProxyProfile(Index);
++		const auto &Config = pCheck->Config();
++		return Config.m_Url == Profile.m_pUrl && Config.m_User == Profile.m_pUser &&
++				       Config.m_Password == Profile.m_pPassword && Config.m_DefaultProtocol == *Profile.m_pDefaultProtocol ?
++			       pCheck.get() :
++			       nullptr;
++	};
++	const auto StartCheck = [&](int Index) {
++		const auto *pExisting = FindCheck(Index);
++		if(pExisting && !pExisting->Done())
++			return;
++		const auto Profile = ProxyProfile(Index);
++		auto &pCheck = s_apChecks[Index - 1];
++		if(pCheck)
++			pCheck->Abort();
++		pCheck = std::make_shared<CNetProxy>(SProxyConfig{Profile.m_pUrl, Profile.m_pUser, Profile.m_pPassword, *Profile.m_pDefaultProtocol});
++		Engine()->AddJob(pCheck);
++	};
++
++	CUIRect Profiles, Settings, Row, Button;
++	MainView.VSplitLeft(std::clamp(MainView.w * 0.30f, 140.0f, 235.0f), &Profiles, &Settings);
++	Settings.VSplitLeft(12.0f, nullptr, &Settings);
++	Profiles.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, 0.27f), IGraphics::CORNER_ALL, 8.0f);
++	Settings.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, 0.18f), IGraphics::CORNER_ALL, 8.0f);
++	Profiles.Margin(12.0f, &Profiles);
++	Settings.Margin(16.0f, &Settings);
++
++	Profiles.HSplitTop(24.0f, &Row, &Profiles);
++	Ui()->DoLabel(&Row, Localize("Proxy profiles"), 17.0f, TEXTALIGN_ML);
++	Profiles.HSplitTop(8.0f, nullptr, &Profiles);
++	Profiles.HSplitBottom(25.0f, &Profiles, &Button);
++	if(DoButton_Menu(&s_Direct, Localize("Connect directly"), g_Config.m_ClProxyProfile == 0, &Button))
++	{
++		g_Config.m_ClProxyProfile = 0;
++		s_pAddressError = nullptr;
++	}
++
++	Profiles.HSplitBottom(6.0f, &Profiles, nullptr);
++	Profiles.HSplitBottom(25.0f, &Profiles, &Button);
++	if(DoButton_Menu(&s_Filters, Localize("Proxy server filters"), s_ShowFilters, &Button))
++	{
++		s_ShowFilters = !s_ShowFilters;
++		m_ProxyPasswordVisible = false;
++		s_pFilterError = nullptr;
++	}
++
++	bool aVisible[Slots] = {};
++	int FreeSlot = 0;
++	for(int i = 1; i <= Slots; ++i)
++	{
++		const auto Profile = ProxyProfile(i);
++		const bool HasSettings = Profile.m_pName[0] || Profile.m_pUrl[0] || Profile.m_pUser[0] ||
++					 Profile.m_pPassword[0] || *Profile.m_pDefaultProtocol != 0;
++		aVisible[i - 1] = HasSettings || i == g_Config.m_ClProxyProfile || i == s_Edited;
++		if(!aVisible[i - 1] && FreeSlot == 0)
++			FreeSlot = i;
++	}
++	if(FreeSlot != 0)
++	{
++		Profiles.HSplitTop(25.0f, &Button, &Profiles);
++		Profiles.HSplitTop(8.0f, nullptr, &Profiles);
++		if(DoButton_Menu(&s_Add, Localize("Add proxy"), 0, &Button))
++		{
++			if(s_Edited != 0)
++			{
++				const auto Previous = ProxyProfile(s_Edited);
++				if(s_Edited != g_Config.m_ClProxyProfile && !Previous.m_pName[0] && !Previous.m_pUrl[0] &&
++					!Previous.m_pUser[0] && !Previous.m_pPassword[0] && *Previous.m_pDefaultProtocol == 0)
++					aVisible[s_Edited - 1] = false;
++			}
++			s_Edited = FreeSlot;
++			aVisible[s_Edited - 1] = true;
++			s_pAddressError = nullptr;
++		}
++	}
++
++	bool CanCheckAll = false;
++	for(int i = 1; i <= Slots; ++i)
++	{
++		if(!aVisible[i - 1])
++			continue;
++		if(s_Edited == 0)
++			s_Edited = i;
++
++		Profiles.HSplitTop(32.0f, &Row, &Profiles);
++		Profiles.HSplitTop(5.0f, nullptr, &Profiles);
++		auto &ProfileButton = s_aProfiles[i - 1];
++		const bool Selected = i == s_Edited;
++		ColorRGBA Background = Selected ? ColorRGBA(0.30f, 0.55f, 0.66f, 0.52f) : ColorRGBA(1.0f, 1.0f, 1.0f, 0.12f);
++		Background.a *= Ui()->ButtonColorMul(&ProfileButton);
++		Row.Draw(Background, IGraphics::CORNER_ALL, 5.0f);
++
++		CUIRect Name, Indicator;
++		Row.VMargin(10.0f, &Name);
++		Name.VSplitRight(12.0f, &Name, &Indicator);
++		Name.VSplitRight(5.0f, &Name, nullptr);
++		const auto Profile = ProxyProfile(i);
++		CanCheckAll |= Profile.m_pUrl[0] != '\0';
++		if(const auto *pCheck = FindCheck(i))
++		{
++			CUIRect Ping;
++			Name.VSplitRight(57.0f, &Name, &Ping);
++			Name.VSplitRight(4.0f, &Name, nullptr);
++			char aPing[32];
++			if(!pCheck->Done())
++				str_copy(aPing, "...");
++			else if(pCheck->State() == IJob::STATE_DONE && pCheck->PingMs() >= 0)
++				str_format(aPing, sizeof(aPing), Localize("%d ms"), pCheck->PingMs());
++			else
++				str_copy(aPing, "—");
++			Ui()->DoLabel(&Ping, aPing, 12.0f, TEXTALIGN_MR);
++		}
++		char aFallback[32];
++		str_format(aFallback, sizeof(aFallback), Localize("Profile %d"), i);
++		SLabelProperties NameProps;
++		NameProps.m_MaxWidth = Name.w;
++		NameProps.m_StopAtEnd = true;
++		Ui()->DoLabel(&Name, Profile.m_pName[0] ? Profile.m_pName : aFallback, 14.0f, TEXTALIGN_ML, NameProps);
++		if(i == g_Config.m_ClProxyProfile)
++		{
++			CUIRect Dot{Indicator.x + 2.0f, Indicator.y + (Indicator.h - 8.0f) / 2.0f, 8.0f, 8.0f};
++			Dot.Draw(ColorRGBA(0.34f, 0.93f, 0.40f, 1.0f), IGraphics::CORNER_ALL, 4.0f);
++		}
++		if(Ui()->DoButtonLogic(&ProfileButton, Selected, &Row, BUTTONFLAG_LEFT))
++		{
++			s_Edited = i;
++			s_pAddressError = nullptr;
++		}
++	}
++
++	if(CanCheckAll)
++	{
++		Profiles.HSplitTop(6.0f, nullptr, &Profiles);
++		Profiles.HSplitTop(25.0f, &Button, &Profiles);
++		if(DoButton_Menu(&s_CheckAll, Localize("Check all proxies"), 0, &Button))
++		{
++			for(int i = 1; i <= Slots; ++i)
++				if(ProxyProfile(i).m_pUrl[0])
++					StartCheck(i);
++		}
++	}
++
++	if(s_ShowFilters)
++	{
++		Settings.HSplitTop(24.0f, &Row, &Settings);
++		Ui()->DoLabel(&Row, Localize("Proxy server filters"), 17.0f, TEXTALIGN_ML);
++		Settings.HSplitTop(12.0f, nullptr, &Settings);
++		Settings.HSplitTop(25.0f, &Row, &Settings);
++		const char *apModes[] = {Localize("Use proxy for all servers"), Localize("Use proxy only for listed servers"), Localize("Use proxy except for listed servers")};
++		s_FilterMode.m_SelectionPopupContext.m_pScrollRegion = &s_FilterModeScrollRegion;
++		g_Config.m_ClProxyServerFilter = Ui()->DoDropDown(&Row, g_Config.m_ClProxyServerFilter, apModes, std::size(apModes), s_FilterMode);
++
++		Settings.HSplitTop(12.0f, nullptr, &Settings);
++		Settings.HSplitTop(20.0f, &Row, &Settings);
++		Ui()->DoLabel(&Row, Localize("Server IP addresses and ports"), 14.0f, TEXTALIGN_ML);
++		Settings.HSplitTop(25.0f, &Row, &Settings);
++		if(!s_ServerList.GetString())
++		{
++			s_ServerList.SetBuffer(g_Config.m_ClProxyServers, sizeof(g_Config.m_ClProxyServers));
++			s_ServerList.SetEmptyText("192.0.2.10:8303, [2001:db8::1]:8303");
++		}
++		if(Ui()->DoEditBox(&s_ServerList, &Row, 14.0f))
++			s_pFilterError = nullptr;
++
++		std::vector<NETADDR> vServers;
++		const bool Valid = ParseProxyServerList(g_Config.m_ClProxyServers, vServers);
++		Settings.HSplitTop(8.0f, nullptr, &Settings);
++		Settings.HSplitTop(25.0f, &Row, &Settings);
++		if(DoButton_Menu(&s_AddServer, Localize("Add selected server"), 0, &Row))
++		{
++			std::vector<NETADDR> vSelected;
++			if(!Valid)
++				s_pFilterError = "Enter valid server IP addresses with ports in the Proxy filter.";
++			else if(!ParseProxyServerList(g_Config.m_UiServerAddress, vSelected) || vSelected.empty())
++				s_pFilterError = "Select a server in the browser first.";
++			else
++			{
++				std::string List = g_Config.m_ClProxyServers;
++				for(const auto &Addr : vSelected)
++				{
++					if(std::find(vServers.begin(), vServers.end(), Addr) != vServers.end())
++						continue;
++					char aAddress[NETADDR_MAXSTRSIZE];
++					net_addr_str(&Addr, aAddress, sizeof(aAddress), true);
++					if(!List.empty())
++						List += ", ";
++					List += aAddress;
++				}
++				if(List.size() >= sizeof(g_Config.m_ClProxyServers))
++					s_pFilterError = "The proxy server list is full.";
++				else
++				{
++					s_ServerList.Set(List.c_str());
++					s_pFilterError = nullptr;
++				}
++			}
++		}
++
++		Settings.HSplitTop(12.0f, nullptr, &Settings);
++		SLabelProperties Props;
++		Props.m_MaxWidth = Settings.w;
++		const char *pHint = s_pFilterError ? Localize(s_pFilterError) :
++			(!Valid ? Localize("Enter valid server IP addresses with ports in the Proxy filter.") :
++				Localize("Separate addresses with commas. The filter applies on the next connection."));
++		Ui()->DoLabel(&Settings, pHint, 12.0f, TEXTALIGN_TL, Props);
++		return;
++	}
++
++	if(s_Edited == 0)
++	{
++		Settings.HSplitTop(24.0f, &Row, &Settings);
++		Ui()->DoLabel(&Row, Localize("Add a proxy to get started."), 16.0f, TEXTALIGN_ML);
++		return;
++	}
++
++	if(s_Edited != PreviouslyEdited)
++		m_ProxyPasswordVisible = false;
++
++	Settings.HSplitTop(24.0f, &Row, &Settings);
++	Ui()->DoLabel(&Row, Localize("Proxy settings"), 17.0f, TEXTALIGN_ML);
++	Settings.HSplitTop(12.0f, nullptr, &Settings);
++	const auto Profile = ProxyProfile(s_Edited);
++	auto &aFields = s_aFields[s_Edited - 1];
++	if(!aFields[0].GetString())
++	{
++		aFields[0].SetBuffer(Profile.m_pName, sizeof(g_Config.m_ClProxyName1));
++		aFields[1].SetBuffer(Profile.m_pUrl, sizeof(g_Config.m_ClProxyUrl1));
++		aFields[2].SetBuffer(Profile.m_pUser, sizeof(g_Config.m_ClProxyUser1));
++		aFields[3].SetBuffer(Profile.m_pPassword, 256);
++		aFields[1].SetEmptyText("host:port");
++	}
++
++	const float LabelWidth = std::min(Settings.w * 0.43f, 130.0f);
++	const auto FieldRow = [&](const char *pLabel) {
++		CUIRect Label, Input;
++		Settings.HSplitTop(25.0f, &Row, &Settings);
++		Settings.HSplitTop(7.0f, nullptr, &Settings);
++		Row.VSplitLeft(LabelWidth, &Label, &Input);
++		SLabelProperties Props;
++		Props.m_MaxWidth = Label.w - 6.0f;
++		Props.m_StopAtEnd = true;
++		Ui()->DoLabel(&Label, pLabel, 14.0f, TEXTALIGN_ML, Props);
++		return Input;
++	};
++
++	CUIRect ProtocolField = FieldRow(Localize("Connection type"));
++	const int PastedType = ProxyAddressProtocol(Profile.m_pUrl);
++	const int SelectedType = PastedType >= 0 ? PastedType : *Profile.m_pDefaultProtocol;
++	static const char *apProtocols[] = {PROXY_PROTOCOLS[0], PROXY_PROTOCOLS[1], PROXY_PROTOCOLS[2]};
++	static_assert(std::size(apProtocols) == std::size(PROXY_PROTOCOLS));
++	auto &ProtocolMenu = s_aProtocolMenus[s_Edited - 1];
++	ProtocolMenu.m_SelectionPopupContext.m_pScrollRegion = &s_aProtocolScrollRegions[s_Edited - 1];
++	const int NewType = Ui()->DoDropDown(&ProtocolField, SelectedType, apProtocols, std::size(apProtocols), ProtocolMenu);
++	if(NewType != SelectedType)
++	{
++		*Profile.m_pDefaultProtocol = NewType;
++		const std::string Address(ProxyAddressWithoutScheme(Profile.m_pUrl));
++		aFields[1].Set(Address.c_str());
++		s_pAddressError = nullptr;
++	}
++
++	const char *apLabels[] = {Localize("Profile name"), Localize("Proxy address"), Localize("Username")};
++	for(size_t i = 0; i < std::size(apLabels); ++i)
++	{
++		CUIRect Input = FieldRow(apLabels[i]);
++		if(Ui()->DoEditBox(&aFields[i], &Input, 14.0f) && i == 1)
++			s_pAddressError = nullptr;
++	}
++
++	CUIRect Password = FieldRow(Localize("Password"));
++	CUIRect Eye;
++	Password.VSplitRight(Password.h, &Password, &Eye);
++	Password.VSplitRight(4.0f, &Password, nullptr);
++	if(Ui()->DoButton_FontIcon(&s_PasswordEye, m_ProxyPasswordVisible ? FontIcon::EYE_SLASH : FontIcon::EYE, 0, &Eye, BUTTONFLAG_LEFT))
++		m_ProxyPasswordVisible = !m_ProxyPasswordVisible;
++	GameClient()->m_Tooltips.DoToolTip(&s_PasswordEye, &Eye, m_ProxyPasswordVisible ? Localize("Hide password") : Localize("Show password"));
++	aFields[3].SetHidden(!m_ProxyPasswordVisible);
++	Ui()->DoEditBox(&aFields[3], &Password, 14.0f);
++
++	Settings.HSplitTop(8.0f, nullptr, &Settings);
++	Settings.HSplitTop(27.0f, &Row, &Settings);
++	Row.VSplitMid(&Button, &Row, 8.0f);
++	if(DoButton_Menu(&s_Use, Localize("Use profile"), g_Config.m_ClProxyProfile == s_Edited, &Button))
++	{
++		s_pAddressError = ValidateProxyAddress(Profile.m_pUrl, *Profile.m_pDefaultProtocol);
++		if(!s_pAddressError)
++		{
++			const int ImportedType = ProxyAddressProtocol(Profile.m_pUrl);
++			if(ImportedType >= 0)
++				*Profile.m_pDefaultProtocol = ImportedType;
++			const std::string Address(ProxyAddressWithoutScheme(Profile.m_pUrl));
++			aFields[1].Set(Address.c_str());
++			g_Config.m_ClProxyProfile = s_Edited;
++		}
++	}
++	if(DoButton_Menu(&s_Clear, Localize("Clear profile"), 0, &Row))
++	{
++		auto &pCheck = s_apChecks[s_Edited - 1];
++		if(pCheck)
++		{
++			pCheck->Abort();
++			pCheck.reset();
++		}
++		for(auto &Field : aFields)
++			Field.Clear();
++		*Profile.m_pDefaultProtocol = 0;
++		s_pAddressError = nullptr;
++		if(g_Config.m_ClProxyProfile == s_Edited)
++			g_Config.m_ClProxyProfile = 0;
++		s_Edited = 0;
++		m_ProxyPasswordVisible = false;
++	}
++
++	Settings.HSplitTop(8.0f, nullptr, &Settings);
++	const auto *pCheck = s_Edited != 0 ? FindCheck(s_Edited) : nullptr;
++	if(s_Edited != 0)
++	{
++		Settings.HSplitTop(27.0f, &Row, &Settings);
++		const bool Checking = pCheck && !pCheck->Done();
++		if(DoButton_Menu(&s_Check, Checking ? Localize("Checking proxy…") : Localize("Check proxy"), Checking, &Row))
++		{
++			StartCheck(s_Edited);
++			pCheck = FindCheck(s_Edited);
++		}
++	}
++	Settings.HSplitTop(12.0f, nullptr, &Settings);
++	SLabelProperties HelpProps;
++	HelpProps.m_MaxWidth = Settings.w;
++	if(s_pAddressError)
++	{
++		Settings.HSplitTop(32.0f, &Row, &Settings);
++		Ui()->DoLabel(&Row, Localize(s_pAddressError), 12.0f, TEXTALIGN_TL, HelpProps);
++	}
++	if(pCheck && pCheck->State() == IJob::STATE_DONE)
++	{
++		const char *pAuthorization = Localize("Unknown");
++		switch(pCheck->Authorization())
++		{
++		case EProxyAuthorization::ACCEPTED: pAuthorization = Localize("Accepted"); break;
++		case EProxyAuthorization::NOT_REQUIRED: pAuthorization = Localize("Not required"); break;
++		case EProxyAuthorization::REJECTED: pAuthorization = Localize("Rejected"); break;
++		case EProxyAuthorization::UNKNOWN: break;
++		}
++		char aResult[256];
++		str_format(aResult, sizeof(aResult), Localize("Authorization: %s"), pAuthorization);
++		Settings.HSplitTop(20.0f, &Row, &Settings);
++		Ui()->DoLabel(&Row, aResult, 13.0f, TEXTALIGN_ML, HelpProps);
++		const int Ping = pCheck->PingMs();
++		if(Ping >= 0)
++			str_format(aResult, sizeof(aResult), Localize("UDP: working   |   STUN ping: %d ms"), Ping);
++		else
++			str_copy(aResult, Localize("UDP: unconfirmed   |   STUN ping: —"));
++		Settings.HSplitTop(20.0f, &Row, &Settings);
++		Ui()->DoLabel(&Row, aResult, 13.0f, TEXTALIGN_ML, HelpProps);
++		if(pCheck->Error())
++		{
++			Settings.HSplitTop(32.0f, &Row, &Settings);
++			Ui()->DoLabel(&Row, Localize(pCheck->Error()), 12.0f, TEXTALIGN_TL, HelpProps);
++		}
++		Settings.HSplitTop(8.0f, nullptr, &Settings);
++	}
++	Ui()->DoLabel(&Settings, Localize("Passwords are kept for this session. Changes apply when you reconnect."), 12.0f, TEXTALIGN_TL, HelpProps);
++}
